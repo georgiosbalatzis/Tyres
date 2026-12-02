@@ -1,0 +1,66 @@
+{
+  "raceId": "2026-ae",
+  "timeZone": "Asia/Dubai",
+  "dates": [
+    "2026-12-04",
+    "2026-12-05",
+    "2026-12-06"
+  ],
+  "sessions": [
+    {
+      "id": "fp1",
+      "start": "2026-12-04T09:30:00.000Z"
+    },
+    {
+      "id": "fp2",
+      "start": "2026-12-04T13:00:00.000Z"
+    },
+    {
+      "id": "fp3",
+      "start": "2026-12-05T10:30:00.000Z"
+    },
+    {
+      "id": "qualifying",
+      "start": "2026-12-05T14:00:00.000Z"
+    },
+    {
+      "id": "race",
+      "start": "2026-12-06T13:00:00.000Z"
+    }
+  ],
+  "scheduleUrl": "https://www.formula1.com/en/racing/2026/united-arab-emirates",
+  "scheduleRetrievedAt": "2026-12-02T17:14:13.866Z",
+  "weather": {
+    "kind": "forecast",
+    "retrievedAt": "2026-12-02T17:14:13.866Z",
+    "latitude": 24.469356894736837,
+    "longitude": 54.6055902406015,
+    "sourceUrl": "https://api.open-meteo.com/v1/forecast?latitude=24.469356894736837&longitude=54.6055902406015&timezone=Asia%2FDubai&start_date=2026-12-04&end_date=2026-12-06&daily=weather_code%2Ctemperature_2m_max%2Ctemperature_2m_min%2Crelative_humidity_2m_mean%2Cprecipitation_probability_max",
+    "days": [
+      {
+        "date": "2026-12-04",
+        "code": 80,
+        "highC": 27.2,
+        "lowC": 22.6,
+        "humidityPct": 65,
+        "rainChancePct": 73
+      },
+      {
+        "date": "2026-12-05",
+        "code": 3,
+        "highC": 26.7,
+        "lowC": 20.8,
+        "humidityPct": 68,
+        "rainChancePct": 0
+      },
+      {
+        "date": "2026-12-06",
+        "code": 1,
+        "highC": 27.7,
+        "lowC": 17.8,
+        "humidityPct": 76,
+        "rainChancePct": 0
+      }
+    ]
+  }
+}

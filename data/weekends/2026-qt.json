@@ -29,36 +29,36 @@
     }
   ],
   "scheduleUrl": "https://www.formula1.com/en/racing/2026/qatar",
-  "scheduleRetrievedAt": "2026-11-26T22:10:13.668Z",
+  "scheduleRetrievedAt": "2026-12-02T17:14:13.866Z",
   "weather": {
-    "kind": "forecast",
-    "retrievedAt": "2026-11-26T22:10:13.668Z",
+    "kind": "archived-forecast",
+    "retrievedAt": "2026-12-02T17:14:13.866Z",
     "latitude": 25.491746214953263,
     "longitude": 51.45425346728972,
-    "sourceUrl": "https://api.open-meteo.com/v1/forecast?latitude=25.491746214953263&longitude=51.45425346728972&timezone=Asia%2FQatar&start_date=2026-11-27&end_date=2026-11-29&daily=weather_code%2Ctemperature_2m_max%2Ctemperature_2m_min%2Crelative_humidity_2m_mean%2Cprecipitation_probability_max",
+    "sourceUrl": "https://historical-forecast-api.open-meteo.com/v1/forecast?latitude=25.491746214953263&longitude=51.45425346728972&timezone=Asia%2FQatar&start_date=2026-11-27&end_date=2026-11-29&daily=weather_code%2Ctemperature_2m_max%2Ctemperature_2m_min%2Crelative_humidity_2m_mean%2Cprecipitation_probability_max",
     "days": [
       {
         "date": "2026-11-27",
         "code": 2,
-        "highC": 28.8,
-        "lowC": 20.5,
-        "humidityPct": 73,
+        "highC": 29.2,
+        "lowC": 20.2,
+        "humidityPct": 71,
         "rainChancePct": 0
       },
       {
         "date": "2026-11-28",
         "code": 2,
-        "highC": 28.5,
-        "lowC": 21,
-        "humidityPct": 70,
+        "highC": 27.8,
+        "lowC": 21.4,
+        "humidityPct": 68,
         "rainChancePct": 0
       },
       {
         "date": "2026-11-29",
         "code": 3,
-        "highC": 28.1,
-        "lowC": 18.9,
-        "humidityPct": 70,
+        "highC": 27.2,
+        "lowC": 20.2,
+        "humidityPct": 64,
         "rainChancePct": 0
       }
     ]
