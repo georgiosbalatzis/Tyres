@@ -1,0 +1,67 @@
+{
+  "schemaVersion": 1,
+  "id": "2026-ae",
+  "season": 2026,
+  "round": 23,
+  "slug": "yas-marina",
+  "eventCode": "ae",
+  "race": {
+    "name": "Qatar Grand Prix",
+    "officialName": null,
+    "location": "Abu Dhabi, United Arab Emirates",
+    "countryCode": "AE",
+    "startDate": null,
+    "endDate": null
+  },
+  "circuit": {
+    "trackId": "yas-marina",
+    "name": "Yas Marina Circuit",
+    "lengthKm": null,
+    "laps": null,
+    "raceDistanceKm": null,
+    "lapRecord": null,
+    "pitStopLoss": null
+  },
+  "compounds": null,
+  "characteristics": {
+    "traction": null,
+    "braking": null,
+    "tyreStress": null,
+    "asphaltAbrasion": null,
+    "asphaltGrip": null,
+    "lateral": null,
+    "trackEvolution": null
+  },
+  "setup": {
+    "minimumStartingPressurePsi": null,
+    "expectedRunningPressurePsi": null,
+    "camberLimitDeg": null
+  },
+  "source": {
+    "publisher": "Pirelli",
+    "articleTitle": "The final challenge of the season at Yas Marina",
+    "articleUrl": "https://press.pirelli.com/the-final-challenge-of-the-season-at-yas-marina/",
+    "publishedAt": "2026-12-01T12:52:13+01:00",
+    "previewAssetUrl": "https://content.presspage.com/uploads/2363/14282774-2520-44f0-99fe-ed09618fe73a/23-ae26-preview-en.jpg",
+    "retrievedAt": "2026-12-02T17:13:53Z"
+  },
+  "provenance": {
+    "event": {
+      "method": "media-filename",
+      "sourceUrl": "https://content.presspage.com/uploads/2363/14282774-2520-44f0-99fe-ed09618fe73a/23-ae26-preview-en.jpg",
+      "retrievedAt": "2026-12-02T17:13:53Z",
+      "note": "Season and Grand Prix from article JSON-LD keywords; round and event code from the infographic file name."
+    },
+    "circuit": {
+      "method": "article-text",
+      "sourceUrl": "https://press.pirelli.com/the-final-challenge-of-the-season-at-yas-marina/",
+      "retrievedAt": "2026-12-02T17:13:53Z"
+    }
+  },
+  "validation": {
+    "status": "needs-review",
+    "notes": [
+      "Automatically ingested. Not yet entered from the official graphic: race dates, laps, race distance, lap record, pit-stop loss, characteristic ratings, starting pressures, camber limits, circuit length, compounds."
+    ]
+  }
+}
