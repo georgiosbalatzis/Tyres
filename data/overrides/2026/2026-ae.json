@@ -1,0 +1,98 @@
+{
+  "round": 23,
+  "race": {
+    "name": "Abu Dhabi Grand Prix",
+    "officialName": "Formula 1 Etihad Airways Abu Dhabi Grand Prix 2026",
+    "startDate": "2026-12-04",
+    "endDate": "2026-12-06"
+  },
+  "circuit": {
+    "name": "Yas Marina Circuit",
+    "lengthKm": 5.281,
+    "laps": 58,
+    "raceDistanceKm": 306.188,
+    "lapRecord": {
+      "time": "1:25.637",
+      "driver": "Kevin Magnussen",
+      "year": 2024
+    },
+    "pitStopLoss": {
+      "seconds": 23,
+      "kind": "average"
+    }
+  },
+  "compounds": [
+    {
+      "raceLabel": "hard",
+      "compound": "C3"
+    },
+    {
+      "raceLabel": "medium",
+      "compound": "C4"
+    },
+    {
+      "raceLabel": "soft",
+      "compound": "C5"
+    }
+  ],
+  "characteristics": {
+    "traction": 4,
+    "braking": 4,
+    "tyreStress": 3,
+    "asphaltAbrasion": 3,
+    "asphaltGrip": 3,
+    "lateral": 3,
+    "trackEvolution": 4
+  },
+  "setup": {
+    "minimumStartingPressurePsi": {
+      "front": 25,
+      "rear": 25
+    },
+    "expectedRunningPressurePsi": {
+      "front": 26,
+      "rear": 26
+    },
+    "camberLimitDeg": {
+      "front": -3,
+      "rear": -2
+    }
+  },
+  "provenance": {
+    "event": {
+      "method": "infographic-transcription",
+      "sourceUrl": "https://content.presspage.com/uploads/2363/14282774-2520-44f0-99fe-ed09618fe73a/23-ae26-preview-en.jpg",
+      "retrievedAt": "2026-12-03T08:26:00Z",
+      "note": "Pirelli's article JSON-LD carried over '2026 Qatar Grand Prix' in keywords; race name and dates transcribed from the official Yas Marina preview graphic header."
+    },
+    "circuit": {
+      "method": "infographic-transcription",
+      "sourceUrl": "https://content.presspage.com/uploads/2363/14282774-2520-44f0-99fe-ed09618fe73a/23-ae26-preview-en.jpg",
+      "retrievedAt": "2026-12-03T08:26:00Z"
+    },
+    "compounds": {
+      "method": "infographic-transcription",
+      "sourceUrl": "https://content.presspage.com/uploads/2363/14282774-2520-44f0-99fe-ed09618fe73a/23-ae26-preview-en.jpg",
+      "retrievedAt": "2026-12-03T08:26:00Z"
+    },
+    "characteristics": {
+      "method": "infographic-transcription",
+      "sourceUrl": "https://content.presspage.com/uploads/2363/14282774-2520-44f0-99fe-ed09618fe73a/23-ae26-preview-en.jpg",
+      "retrievedAt": "2026-12-03T08:26:00Z"
+    },
+    "setup": {
+      "method": "infographic-transcription",
+      "sourceUrl": "https://content.presspage.com/uploads/2363/14282774-2520-44f0-99fe-ed09618fe73a/23-ae26-preview-en.jpg",
+      "retrievedAt": "2026-12-03T08:26:00Z",
+      "note": "Pirelli marks pressures as subject to change after FP2."
+    }
+  },
+  "validation": {
+    "status": "transcribed",
+    "notes": [
+      "Transcribed from the official preview graphic by an AI-assisted pass on 2026-12-03; awaiting human confirmation.",
+      "Expected stabilised running pressures are published as lower bounds (front ≥26.0 psi, rear ≥26.0 psi); pressures are subject to changes after FP2.",
+      "Pirelli's article JSON-LD keywords listed Qatar Grand Prix; race name overridden to Abu Dhabi Grand Prix."
+    ]
+  }
+}
