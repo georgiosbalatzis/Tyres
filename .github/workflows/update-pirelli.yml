@@ -125,15 +125,20 @@ jobs:
         run: |
           set -euo pipefail
           branch=data/pirelli-update
-          gh workflow run ci.yml --ref "$branch"
-          run=""
-          for _ in $(seq 1 30); do
-            sleep 10
-            run=$(gh run list --workflow ci.yml --branch "$branch" --event workflow_dispatch --commit "$SHA" \
-              --limit 1 --json databaseId -q '.[0].databaseId // empty')
-            [[ -n "$run" ]] && break
-          done
+          out=$(gh workflow run ci.yml --ref "$branch")
+          echo "$out"
+          run=$(grep -oE '/actions/runs/[0-9]+' <<<"$out" | head -n1 | awk -F/ '{print $NF}' || true)
+          if [[ -z "$run" ]]; then
+            for _ in $(seq 1 60); do
+              sleep 10
+              run=$(gh run list --workflow ci.yml --branch "$branch" --event workflow_dispatch --commit "$SHA" \
+                --limit 1 --json databaseId -q '.[0].databaseId // empty')
+              [[ -n "$run" ]] && break
+            done
+          fi
           [[ -n "$run" ]] || { echo "CI run for $SHA not found"; exit 1; }
+          actual_sha=$(gh api "repos/${GITHUB_REPOSITORY}/actions/runs/$run" --jq .head_sha)
+          [[ "$actual_sha" == "$SHA" ]] || { echo "CI run $run built $actual_sha, expected $SHA"; exit 1; }
           # A failing CI fails this job and leaves the PR open for review.
           gh run watch "$run" --interval 30 --exit-status > /dev/null
           gh pr merge "$branch" --merge --delete-branch --match-head-commit "$SHA"

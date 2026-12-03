@@ -36,11 +36,11 @@ const problems: string[] = [];
 const index = await ours('index.html');
 
 // 1. Global nav: seven links, same order, same destinations.
-const navDiff = diffLinks(siteNav(await text(`${RAW}/partials/nav.html`)), ourNav(index));
+const navDiff = diffLinks(siteNav(await text(`${RAW}/site/partials/nav.html`)), ourNav(index));
 if (navDiff) problems.push(`Masthead links differ (update index.html):\n${navDiff}`);
 
 // 2. Footer: section index, social destinations, privacy and terms.
-const siteFooter = footerLinks(await text(`${RAW}/partials/footer.html`), false);
+const siteFooter = footerLinks(await text(`${RAW}/site/partials/footer.html`), false);
 const ourFooter = footerLinks(index, true);
 const footerDiff = diffLinks(siteFooter.index, ourFooter.index);
 if (footerDiff) problems.push(`Footer section links differ (update index.html):\n${footerDiff}`);
@@ -52,7 +52,7 @@ const legalDiff = diffLinks(siteFooter.legal, ourFooter.legal);
 if (legalDiff) problems.push(`Footer legal links differ:\n${legalDiff}`);
 
 // 3. Race Desk switcher. THE GRID's page is the reference; our own item's href is ours (the base path differs).
-const siteDesk = switcher(await text(`${RAW}/standings/index.html`));
+const siteDesk = switcher(await text(`${RAW}/site/standings/index.html`));
 const ourDesk = switcher(index);
 const strip = (l: Link[]) => l.filter((x) => x.label !== 'TYRES');
 const deskDiff = diffLinks(strip(siteDesk), strip(ourDesk));
@@ -63,7 +63,7 @@ else if (!siteDesk.some((l) => l.label === 'TYRES'))
   );
 
 // 4. Next-race calendar behind the masthead countdown.
-const siteCal = siteCalendar(await text(`${RAW}/scripts/shared-nav.js`));
+const siteCal = siteCalendar(await text(`${RAW}/site/scripts/shared-nav.js`));
 const key = (c: { name: string; start: string }[]) =>
   c.map((r) => `${r.start} ${r.name}`).join('\n          ');
 if (key(siteCal) !== key([...CALENDAR]))
@@ -72,7 +72,7 @@ if (key(siteCal) !== key([...CALENDAR]))
   );
 
 // 5. Colour tokens, both themes.
-const canon = JSON.parse(await text(`${RAW}/docs/design-tokens.json`)).themes;
+const canon = JSON.parse(await text(`${RAW}/config/design-tokens.json`)).themes;
 problems.push(
   ...tokenProblems(canon, await ours('src/styles/tokens.css')).map(
     (p) => `Token drift: ${p} (update src/styles/tokens.css)`,
