@@ -1,45 +1,34 @@
 {
   "name": "f1-stories-tyre-intelligence",
   "version": "1.0.0",
-  "description": "Unofficial interactive visualisation of Pirelli Formula 1 race-weekend tyre data. Static site for GitHub Pages.",
+  "description": "Unofficial interactive visualisation of Pirelli Formula 1 race-weekend tyre data. Rust + WebAssembly + wgpu static site for GitHub Pages.",
   "private": true,
   "type": "module",
   "engines": {
     "node": ">=24"
   },
   "scripts": {
-    "dev": "npm run data:build && vite",
-    "build": "npm run data:build && vite build",
-    "build:f1stories": "node scripts/build-f1stories.ts",
-    "build:legacy-redirects": "npm run build:f1stories && node scripts/legacy-redirects.ts dist dist-legacy",
-    "preview": "vite preview",
-    "typecheck": "tsc --noEmit",
-    "lint": "biome check .",
-    "format": "biome check --write .",
-    "test": "vitest run",
+    "dev": "cargo run -p tyres-cli -- build --dev-wasm && cargo run -p tyres-cli -- serve --dir dist --port 5173 --base /",
+    "build": "cargo run --release -p tyres-cli -- build",
+    "build:f1stories": "cargo run --release -p tyres-cli -- build-f1stories",
+    "build:legacy-redirects": "npm run build:f1stories && cargo run --release -p tyres-cli -- legacy-redirects dist dist-legacy",
+    "preview": "cargo run --release -p tyres-cli -- serve --dir dist --port 4173 --base /",
+    "lint": "cargo fmt --all -- --check && cargo clippy --workspace --all-targets",
+    "format": "cargo fmt --all",
+    "test": "cargo test --workspace",
     "test:e2e": "playwright test",
-    "check": "npm run lint && npm run typecheck && npm test && npm run build",
-    "og": "node scripts/og-images.ts",
-    "data:build": "node scripts/build-data.ts",
-    "data:update": "node scripts/update-pirelli.ts",
-    "data:review": "node scripts/review-sheet.ts",
-    "data:verify": "node scripts/review-sheet.ts --verify",
-    "data:check-sources": "node scripts/check-sources.ts",
-    "site:check": "node scripts/check-site.ts",
-    "track:import": "node scripts/import-track.ts",
-    "weekend:update": "node scripts/update-weekends.ts"
-  },
-  "dependencies": {
-    "three": "0.186.1",
-    "zod": "4.6.7"
+    "check": "npm run lint && npm test && npm run build",
+    "og": "cargo run --release -p tyres-cli -- og",
+    "data:build": "cargo run --release -p tyres-cli -- data-build",
+    "data:update": "cargo run --release -p tyres-cli -- data-update",
+    "data:review": "cargo run --release -p tyres-cli -- data-review",
+    "data:verify": "cargo run --release -p tyres-cli -- data-verify",
+    "data:check-sources": "cargo run --release -p tyres-cli -- data-check-sources",
+    "site:check": "cargo run --release -p tyres-cli -- site-check",
+    "track:import": "cargo run --release -p tyres-cli -- track-import",
+    "weekend:update": "cargo run --release -p tyres-cli -- weekend-update"
   },
   "devDependencies": {
-    "@biomejs/biome": "2.5.15",
-    "@playwright/test": "1.64.1",
-    "@types/node": "^26.6.5",
-    "@types/three": "^0.186.0",
-    "typescript": "7.0.2",
-    "vite": "8.3.4",
-    "vitest": "5.0.5"
+    "@playwright/test": "1.64.1"
   }
 }

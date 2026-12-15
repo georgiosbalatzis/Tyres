@@ -1,6 +1,6 @@
 import { defineConfig, devices } from '@playwright/test';
 
-/** Runs against the production build served under a GitHub Pages-style base path. */
+/** Runs against the Rust-built production bundle served under a GitHub Pages-style base path. */
 const PORT = Number(process.env.E2E_PORT ?? 4173);
 export const BASE = '/Tyres/';
 
@@ -19,7 +19,7 @@ export default defineConfig({
     { name: 'mobile', use: { ...devices['Pixel 7'] } },
   ],
   webServer: {
-    command: `BASE_PATH=${BASE} npm run build && npx vite preview --port ${PORT} --strictPort --base ${BASE}`,
+    command: `./target/release/tyres-cli serve --dir dist --port ${PORT} --base ${BASE}`,
     url: `http://localhost:${PORT}${BASE}`,
     reuseExistingServer: !process.env.CI,
     timeout: 120_000,

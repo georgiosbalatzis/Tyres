@@ -1,122 +1,107 @@
 {
-  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "TrackShape",
   "type": "object",
+  "required": [
+    "id",
+    "lengthM",
+    "name",
+    "points",
+    "schemaVersion",
+    "source"
+  ],
   "properties": {
-    "schemaVersion": {
-      "type": "number",
-      "const": 1
-    },
     "id": {
-      "type": "string",
-      "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
-    },
-    "name": {
-      "type": "string",
-      "minLength": 1,
-      "maxLength": 200
-    },
-    "points": {
-      "minItems": 20,
-      "maxItems": 5000,
-      "type": "array",
-      "items": {
-        "type": "array",
-        "prefixItems": [
-          {
-            "type": "number"
-          },
-          {
-            "type": "number"
-          }
-        ],
-        "items": false,
-        "minItems": 2,
-        "maxItems": 2
-      }
+      "type": "string"
     },
     "lengthM": {
       "type": "number",
-      "minimum": 500,
-      "maximum": 10000
+      "format": "double"
+    },
+    "name": {
+      "type": "string"
+    },
+    "points": {
+      "type": "array",
+      "items": {
+        "type": "array",
+        "items": {
+          "type": "number",
+          "format": "double"
+        },
+        "maxItems": 2,
+        "minItems": 2
+      }
+    },
+    "schemaVersion": {
+      "type": "integer",
+      "format": "uint32",
+      "minimum": 0.0
     },
     "sectors": {
-      "anyOf": [
-        {
-          "type": "array",
-          "items": {
-            "type": "object",
-            "properties": {
-              "index": {
-                "type": "integer",
-                "minimum": 1,
-                "maximum": 3
-              },
-              "from": {
-                "type": "integer",
-                "minimum": 0,
-                "maximum": 5000
-              },
-              "to": {
-                "type": "integer",
-                "minimum": 0,
-                "maximum": 5000
-              }
-            },
-            "required": [
-              "index",
-              "from",
-              "to"
-            ]
-          }
-        },
-        {
-          "type": "null"
-        }
-      ]
+      "type": [
+        "array",
+        "null"
+      ],
+      "items": {
+        "$ref": "#/definitions/TrackSector"
+      }
     },
     "source": {
-      "type": "object",
-      "properties": {
-        "name": {
-          "type": "string",
-          "minLength": 1,
-          "maxLength": 200
-        },
-        "url": {
-          "type": "string",
-          "format": "uri"
-        },
-        "license": {
-          "type": "string",
-          "minLength": 1,
-          "maxLength": 80
-        },
-        "upstreamId": {
-          "type": "string",
-          "minLength": 1,
-          "maxLength": 80
-        },
-        "note": {
-          "type": "string",
-          "minLength": 1,
-          "maxLength": 500
-        }
-      },
-      "required": [
-        "name",
-        "url",
-        "license",
-        "upstreamId"
-      ]
+      "$ref": "#/definitions/TrackSource"
     }
   },
-  "required": [
-    "schemaVersion",
-    "id",
-    "name",
-    "points",
-    "lengthM",
-    "sectors",
-    "source"
-  ]
+  "definitions": {
+    "TrackSector": {
+      "type": "object",
+      "required": [
+        "from",
+        "index",
+        "to"
+      ],
+      "properties": {
+        "from": {
+          "type": "integer",
+          "format": "int32"
+        },
+        "index": {
+          "type": "integer",
+          "format": "int32"
+        },
+        "to": {
+          "type": "integer",
+          "format": "int32"
+        }
+      }
+    },
+    "TrackSource": {
+      "type": "object",
+      "required": [
+        "license",
+        "name",
+        "upstreamId",
+        "url"
+      ],
+      "properties": {
+        "license": {
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        },
+        "note": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "upstreamId": {
+          "type": "string"
+        },
+        "url": {
+          "type": "string"
+        }
+      }
+    }
+  }
 }

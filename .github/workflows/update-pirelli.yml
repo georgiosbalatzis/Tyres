@@ -39,11 +39,8 @@ jobs:
         with:
           # The write token is not stored in .git/config while dependencies, the scraper and tests run.
           persist-credentials: false
-      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
-        with:
-          node-version: 24
-          cache: npm
-      - run: npm ci --ignore-scripts
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: Swatinem/rust-cache@v2
       - uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
           path: .cache/pirelli
@@ -65,19 +62,19 @@ jobs:
             [[ "$INPUT_MAX" =~ ^[0-9]{1,3}$ ]] || { echo "invalid max"; exit 1; }
             args+=(--max "$INPUT_MAX")
           fi
-          node scripts/update-pirelli.ts "${args[@]}"
+          cargo run --release -p tyres-cli -- data-update "${args[@]}"
 
       - name: Refresh weekend schedule and weather for new previews
         run: |
           set -euo pipefail
           if [[ -n "$(git status --porcelain -- data/generated/)" ]]; then
-            npm run weekend:update
+            cargo run --release -p tyres-cli -- weekend-update
           fi
 
       - name: Validate
         run: |
-          npm run data:build
-          npm test
+          cargo run --release -p tyres-cli -- data-build
+          cargo test --workspace
 
       - name: Summary
         run: |
