@@ -1,0 +1,25 @@
+[package]
+name = "tyres-cli"
+edition.workspace = true
+version.workspace = true
+
+[dependencies]
+anyhow.workspace = true
+axum.workspace = true
+base64.workspace = true
+chrono = { workspace = true, features = ["clock"] }
+chrono-tz.workspace = true
+clap.workspace = true
+hex.workspace = true
+regex.workspace = true
+reqwest.workspace = true
+schemars.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+sha1.workspace = true
+sha2.workspace = true
+tokio.workspace = true
+tower-http.workspace = true
+tyres-core = { path = "../tyres-core", features = ["schema"] }
+url.workspace = true
+walkdir.workspace = true

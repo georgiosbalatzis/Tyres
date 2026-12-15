@@ -1,6 +1,12 @@
 import { expect, test } from '@playwright/test';
-import { STRINGS } from '../../src/ui/strings.ts';
 import { BASE, publishedLatest } from './data.ts';
+
+const STATUS_EL = {
+  verified: 'Επαληθευμένα',
+  transcribed: 'Μεταγραφή, προς έλεγχο',
+  'needs-review': 'Χρειάζεται έλεγχο',
+  fixture: 'Δοκιμαστικά δεδομένα',
+} as const;
 
 /** The shared f1stories.gr shell: global nav, Race Desk switcher, signal band, sponsors and colophon. */
 
@@ -41,7 +47,7 @@ test('Race Desk lists the four products, TYRES current, same tab, one H1', async
   const status = page.locator('.signal-band [data-status]');
   await expect(status).toBeVisible();
   await expect(status).toHaveAttribute('data-status', record.validation.status);
-  await expect(status).toHaveText(STRINGS.el.status[record.validation.status]);
+  await expect(status).toHaveText(STATUS_EL[record.validation.status]);
 });
 
 for (const width of [1440, 1024, 768, 390, 375, 320]) {

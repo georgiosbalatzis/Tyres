@@ -15,3 +15,6 @@ review-sheet.html
 .playwright-mcp/
 
 .impeccable/review/
+/target/
+pkg/
+

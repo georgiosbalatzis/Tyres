@@ -16,27 +16,29 @@ Unofficial. Not affiliated with or endorsed by Pirelli, Formula 1 or the FIA.
 
 ## Requirements
 
-Node 24+ (scripts are TypeScript run natively by Node), npm.
+Rust (stable + `wasm32-unknown-unknown` target), `wasm-pack`, and Node 24+ / npm (only for Playwright browser E2E tests and PNG social card rendering).
 
 ## Install and develop
 
 ```bash
-npm ci
-npm run dev          # builds public/data from data/, then starts Vite on http://localhost:5173
+rustup target add wasm32-unknown-unknown
+cargo install wasm-pack          # if not already installed
+npm ci                           # installs Playwright for E2E and OG PNG rendering
+npm run dev                      # builds WASM + dist/ via tyres-cli, serves on http://localhost:5173
 ```
 
 Useful commands:
 
 | Command | What it does |
 |---|---|
-| `npm run check` | Lint (Biome), typecheck, unit tests, production build |
-| `npm run test:e2e` | Playwright browser tests (desktop + mobile) against the production build |
-| `npm run build` | `data:build` + `vite build` → `dist/` including `/{year}/{slug}/` pages and `404.html` |
-| `npm run build:f1stories` | The build f1StoriesPage assembles at `https://f1-stories.gr/tyres/`: base `/tyres/`, canonical `SITE_URL`, same-origin site and tool links, no source maps, then `og` (needs Playwright's Chromium) |
+| `npm run check` | `cargo fmt --check`, `cargo clippy`, `cargo test --workspace`, production Rust/WASM build |
+| `npm run test:e2e` | Playwright browser tests (desktop + mobile) against the Rust-built `dist/` served by `tyres-cli serve` |
+| `npm run build` | `tyres-cli build` → `public/data/`, WASM (`tyres-web` + lazy `tyres-viewer` `wgpu` 3D engine), hashed CSS/fonts, and prerendered `dist/` (`/{year}/{slug}/`, embeds, `404.html`) |
+| `npm run build:f1stories` | Builds for `https://f1-stories.gr/tyres/`: base `/tyres/`, canonical `SITE_URL`, same-origin links, then `og` |
 | `npm run weekend:update` | Refresh official F1 session schedules and Open-Meteo weather snapshots (network, build time only) |
-| `npm run preview` | Serve `dist/` locally |
-| `npm run site:check` | Network: has f1stories.gr's masthead, footer, Race Desk switcher, calendar, tokens or logo drifted from our copies? Exits 1 on a difference |
-| `npm run og` | Render a Race Desk social card per race into `dist/og/`, the generic `dist/og.png` and every panel image into `dist/img/` (needs Playwright Chromium; the deploy workflow runs it) |
+| `npm run preview` | Serve `dist/` locally via Axum (`tyres-cli serve`) |
+| `npm run site:check` | Network: verify f1stories.gr brand assets haven't drifted |
+| `npm run og` | Render Race Desk social cards (`dist/og/`) and static panel images (`dist/img/`) |
 
 First Playwright run: `npx playwright install chromium`.
 
@@ -183,14 +185,17 @@ back and forth.
 ## Project layout
 
 ```
-data/        generated/ overrides/ tracks/ reference/ schemas/ sources/
-docs/        ARCHITECTURE, DATA-SOURCES, DATA-PIPELINE, DESIGN-SYSTEM, REDESIGN-GUIDE (history)
-scripts/     update-pirelli.ts, build-data.ts, import-track.ts, check-sources.ts, pirelli/*
-src/domain/  schema, selection (latest race), URL state, derived metrics, formatting
-src/ui/      strings (all wording), templates (shared by browser + prerender), page, controller, embeds, SVG fallback
-src/styles/  tokens, shell (site chrome), app, bench, season, embed
-src/three/   viewer, GLB car loader (procedural fallback), tyre shader, circuit ribbon, studio
-tests/       unit/ (Vitest), e2e/ (Playwright), fixtures/
+crates/
+  tyres-core/    Shared Rust domain (schemas, validation, derived metrics, URL state, weekend) + HTML/SVG/embed templates
+  tyres-web/     Browser WASM (wasm-bindgen + web-sys): main app and 3D embed controllers, lazy-loads tyres-viewer
+  tyres-viewer/  Browser WASM (wgpu + WGSL + gltf + glam): 3D F1 car, tyre demand shader, circuit ribbon, orbit & picking
+  tyres-cli/     Native Rust CLI: SSG → dist/, Axum server, Pirelli/weather/track pipeline, legacy redirects, OG runner
+data/            generated/ overrides/ tracks/ reference/ schemas/ sources/
+docs/            ARCHITECTURE, DATA-SOURCES, DATA-PIPELINE, DESIGN-SYSTEM, REDESIGN-GUIDE (history)
+scripts/         render-pngs.mjs (Playwright Chromium PNG rasteriser invoked by tyres-cli og)
+src/styles/      tokens, shell (site chrome), app, bench, season, circuit-info, weather, embed
+src/assets/      Self-hosted IBM Plex Sans & Barlow Condensed .woff2 fonts
+tests/e2e/       Playwright browser tests (desktop + mobile)
 ```
 
 ## Credits and licences
