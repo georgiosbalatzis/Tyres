@@ -1361,8 +1361,7 @@ pub async fn create(
             &wgpu::DeviceDescriptor {
                 label: Some("tyres-device"),
                 required_features: wgpu::Features::empty(),
-                required_limits: wgpu::Limits::downlevel_webgl2_defaults()
-                    .using_resolution(adapter.limits()),
+                required_limits: adapter.limits(),
                 memory_hints: Default::default(),
             },
             None,
