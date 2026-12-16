@@ -1306,15 +1306,6 @@ pub async fn create(
 
     let canvas: HtmlCanvasElement = doc().create_element("canvas")?.dyn_into()?;
 
-    // Verify WebGL2 context availability before mounting canvas (cleanly triggers fallback when disabled).
-    {
-        let probe_canvas: HtmlCanvasElement = doc().create_element("canvas")?.dyn_into()?;
-        let gl = probe_canvas.get_context("webgl2")?;
-        if gl.is_none() {
-            return Err(JsValue::from_str("WebGL unavailable"));
-        }
-    }
-
     canvas.set_tab_index(0);
     let _ = canvas.set_attribute("role", "application");
     let _ = canvas.set_attribute("aria-roledescription", "3D viewer");
@@ -1343,17 +1334,27 @@ pub async fn create(
             JsValue::from_str(&format!("WebGL surface failed: {e}"))
         })?;
 
-    let adapter = instance
+    let adapter = match instance
         .request_adapter(&wgpu::RequestAdapterOptions {
             power_preference: wgpu::PowerPreference::HighPerformance,
             compatible_surface: Some(&surface),
             force_fallback_adapter: false,
         })
         .await
-        .ok_or_else(|| {
-            canvas.remove();
-            JsValue::from_str("WebGL adapter unavailable")
-        })?;
+    {
+        Some(a) => a,
+        None => instance
+            .request_adapter(&wgpu::RequestAdapterOptions {
+                power_preference: wgpu::PowerPreference::None,
+                compatible_surface: Some(&surface),
+                force_fallback_adapter: true,
+            })
+            .await
+            .ok_or_else(|| {
+                canvas.remove();
+                JsValue::from_str("WebGL adapter unavailable")
+            })?,
+    };
 
     let (device, queue) = adapter
         .request_device(
@@ -1924,6 +1925,37 @@ fn bind_viewer_events(st: &Rc<RefCell<ViewerState>>) {
         });
         let _ = canvas
             .add_event_listener_with_callback("webglcontextlost", cb.as_ref().unchecked_ref());
+        cb.forget();
+    }
+
+    // pagehide: stop rendering and release WebGL2 context on navigation so repeated navigations don't exhaust browser context limits.
+    {
+        let st_c = st.clone();
+        let cb = Closure::<dyn FnMut(Event)>::new(move |_: Event| {
+            let canvas_el = {
+                let mut s = st_c.borrow_mut();
+                if s.failed {
+                    return;
+                }
+                s.failed = true;
+                if let Some(id) = s.raf_id.take() {
+                    let _ = win().cancel_animation_frame(id);
+                }
+                s.canvas.clone()
+            };
+            if let Ok(Some(gl)) = canvas_el.get_context("webgl2")
+                && let Ok(get_ext) = js_sys::Reflect::get(&gl, &JsValue::from_str("getExtension"))
+                && let Ok(get_ext_fn) = get_ext.dyn_into::<Function>()
+                && let Ok(ext) = get_ext_fn.call1(&gl, &JsValue::from_str("WEBGL_lose_context"))
+                && !ext.is_null()
+                && !ext.is_undefined()
+                && let Ok(lose) = js_sys::Reflect::get(&ext, &JsValue::from_str("loseContext"))
+                && let Ok(lose_fn) = lose.dyn_into::<Function>()
+            {
+                let _ = lose_fn.call0(&ext);
+            }
+        });
+        let _ = win().add_event_listener_with_callback("pagehide", cb.as_ref().unchecked_ref());
         cb.forget();
     }
 }

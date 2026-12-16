@@ -1070,6 +1070,9 @@ fn setup_viewer(st: &Rc<RefCell<AppState>>) {
 
                 let mod_res = JsFuture::from(dynamic_import(&viewer_url)).await;
                 let Ok(module) = mod_res else {
+                    if let Err(err) = mod_res {
+                        web_sys::console::warn_2(&"TYRES 3D module load failed:".into(), &err);
+                    }
                     let _ = host_async.set_attribute("data-webgl", "failed");
                     loading_async.set_text_content(Some(STRINGS_EL.failed_3d));
                     return;
@@ -1131,6 +1134,10 @@ fn setup_viewer(st: &Rc<RefCell<AppState>>) {
                                 st_async.borrow_mut().viewer = Some(handle);
                             }
                             Err(err) => {
+                                web_sys::console::warn_2(
+                                    &"TYRES 3D viewer init failed:".into(),
+                                    &err,
+                                );
                                 let msg = format!("{err:?}").to_lowercase();
                                 let no_gl = msg.contains("webgl") || msg.contains("context");
                                 let _ = host_async.set_attribute(

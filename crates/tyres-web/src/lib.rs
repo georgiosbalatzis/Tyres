@@ -10,8 +10,10 @@ export function dynamic_import(url) {
 export function has_webgl2() {
   try {
     const c = document.createElement('canvas');
-    const gl = c.getContext('webgl2', { antialias: true, alpha: true, powerPreference: 'high-performance' });
-    return !!gl;
+    const gl = c.getContext('webgl2');
+    if (!gl) return false;
+    gl.getExtension('WEBGL_lose_context')?.loseContext();
+    return true;
   } catch {
     return false;
   }
@@ -25,7 +27,7 @@ export function connection_save_data() {
 }
 export function schedule_idle(cb) {
   if (typeof window !== 'undefined' && typeof window.requestIdleCallback === 'function') {
-    window.requestIdleCallback(() => cb());
+    window.requestIdleCallback(() => cb(), { timeout: 500 });
   } else {
     setTimeout(() => cb(), 200);
   }

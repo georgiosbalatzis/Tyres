@@ -99,13 +99,55 @@ fn copy_dir_all(src: &Path, dst: &Path) -> Result<()> {
     Ok(())
 }
 
+fn strip_css_comments(css: &str) -> String {
+    let bytes = css.as_bytes();
+    let mut out = String::with_capacity(css.len());
+    let mut i = 0;
+    let mut quote: Option<u8> = None;
+    while i < bytes.len() {
+        let b = bytes[i];
+        if let Some(q) = quote {
+            let ch = css[i..].chars().next().unwrap();
+            out.push(ch);
+            i += ch.len_utf8();
+            if b == b'\\' && i < bytes.len() {
+                let esc = css[i..].chars().next().unwrap();
+                out.push(esc);
+                i += esc.len_utf8();
+            } else if b == q {
+                quote = None;
+            }
+            continue;
+        }
+        if b == b'"' || b == b'\'' {
+            quote = Some(b);
+            out.push(b as char);
+            i += 1;
+            continue;
+        }
+        if b == b'/' && i + 1 < bytes.len() && bytes[i + 1] == b'*' {
+            i += 2;
+            while i + 1 < bytes.len() && !(bytes[i] == b'*' && bytes[i + 1] == b'/') {
+                i += 1;
+            }
+            i = (i + 2).min(bytes.len());
+            continue;
+        }
+        let ch = css[i..].chars().next().unwrap();
+        out.push(ch);
+        i += ch.len_utf8();
+    }
+    out
+}
+
 fn inline_css(styles_dir: &Path, entry: &str, visited: &mut Vec<String>) -> Result<String> {
     if visited.iter().any(|v| v == entry) {
         return Ok(String::new());
     }
     visited.push(entry.to_string());
-    let content = fs::read_to_string(styles_dir.join(entry))
+    let raw = fs::read_to_string(styles_dir.join(entry))
         .with_context(|| format!("reading stylesheet {entry}"))?;
+    let content = strip_css_comments(&raw);
     let mut out = String::with_capacity(content.len());
     let mut last = 0;
     for cap in RE_CSS_IMPORT.captures_iter(&content) {
