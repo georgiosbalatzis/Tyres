@@ -5,9 +5,18 @@ name: Pirelli data update
 # never invented, and stay "Not provided" until a human transcribes them into data/overrides.
 on:
   schedule:
-    # Mon–Thu 23:59 Athens (EET, UTC+2); 00:59 the next day during EEST. Pirelli routinely publishes
-    # race previews on Monday or Tuesday; f1StoriesPage's tyres-pin workflow picks the merge up two hours later.
-    - cron: '59 21 * * 1,2,3,4'
+    # Official 2027 F1 calendar — runs once at 09:00 UTC on the day before each
+    # 3-day race weekend's first session (24 runs total in 2027; Wed for Las Vegas,
+    # Thu for all other rounds; gated to year 2027 below).
+    - cron: '0 9 11,18 3 *'       # R01 Bahrain (Mar 12–14), R02 Saudi Arabia (Mar 19–21)
+    - cron: '0 9 1,8,15,29 4 *'   # R03 Australia (Apr 2–4), R04 Japan (Apr 9–11), R05 China (Apr 16–18), R06 Miami (Apr 30–May 2)
+    - cron: '0 9 20 5 *'          # R07 Canada (May 21–23)
+    - cron: '0 9 3,17 6 *'        # R08 Monaco (Jun 4–6), R09 Portugal (Jun 18–20)
+    - cron: '0 9 1,8,22,29 7 *'   # R10 Great Britain (Jul 2–4), R11 Austria (Jul 9–11), R12 Belgium (Jul 23–25), R13 Hungary (Jul 30–Aug 1)
+    - cron: '0 9 2,9,23,30 9 *'   # R14 Italy (Sep 3–5), R15 Spain (Sep 10–12), R16 Azerbaijan (Sep 24–26), R17 Türkiye (Oct 1–3)
+    - cron: '0 9 7,21,28 10 *'    # R18 Singapore (Oct 8–10), R19 United States (Oct 22–24), R20 Mexico City (Oct 29–31)
+    - cron: '0 9 4,17 11 *'       # R21 São Paulo (Nov 5–7), R22 Las Vegas (Nov 18–20, Thu–Sat)
+    - cron: '0 9 2,9 12 *'        # R23 Qatar (Dec 3–5), R24 Abu Dhabi (Dec 10–12)
   workflow_dispatch:
     inputs:
       since:
@@ -26,7 +35,24 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
+  gate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    outputs:
+      run: ${{ steps.check.outputs.run }}
+    steps:
+      - id: check
+        run: |
+          if [[ "${{ github.event_name }}" != "schedule" ]] || [[ "$(date -u +%Y)" == "2027" ]]; then
+            echo "run=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "Skipping 2027 race-calendar schedule in $(date -u +%Y)."
+            echo "run=false" >> "$GITHUB_OUTPUT"
+          fi
+
   update:
+    needs: gate
+    if: ${{ needs.gate.outputs.run == 'true' }}
     runs-on: ubuntu-latest
     timeout-minutes: 45
     permissions:
