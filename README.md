@@ -147,7 +147,7 @@ Workflows (`.github/workflows/`):
 | Workflow | Trigger | Does |
 |---|---|---|
 | `ci.yml` | push, PR, manual / data updater dispatch | lint, typecheck, data validation, unit tests, build, Playwright |
-| `deploy.yml` | CI success on `main`, every 6 h, manual | refresh schedules/weather → build with Pages base path → `actions/deploy-pages` |
+| `deploy.yml` | CI success on `main`, manual | refresh schedules/weather → build with Pages base path → `actions/deploy-pages` |
 | `update-pirelli.yml` | 1 day before each 2027 GP first session (09:00 UTC), manual | discover → normalise → validate → PR + branch CI → merge on green + review issue |
 
 f1StoriesPage can also publish TYRES at `https://f1-stories.gr/tyres/` (`scripts/deployment/sources.json`
