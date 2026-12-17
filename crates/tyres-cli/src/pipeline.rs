@@ -84,7 +84,8 @@ struct CircuitsRef {
 struct CircuitRefEntry {
     track_id: String,
     name: String,
-    slug: String,
+    #[serde(default)]
+    slug: Option<String>,
     #[serde(default)]
     event_code: Option<String>,
     #[serde(default)]
@@ -582,7 +583,7 @@ fn parse_pirelli_preview(
 
     let id = format!("{season}-{event_code}");
     let slug = matched_circuit
-        .map(|c| c.slug.clone())
+        .map(|c| c.slug.clone().unwrap_or_else(|| c.track_id.clone()))
         .unwrap_or_else(|| event_code.clone());
     let mut provenance = BTreeMap::new();
     provenance.insert(
