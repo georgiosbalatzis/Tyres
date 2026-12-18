@@ -89,7 +89,7 @@ pub fn car_materials() -> CarMaterials {
 
 pub fn compute_vertex_normals(vertices: &mut [Vertex], indices: &[u32]) {
     let mut accum = vec![Vec3::ZERO; vertices.len()];
-    for tri in indices.chunks_exact(3) {
+    for tri in indices.as_chunks::<3>().0 {
         let (i0, i1, i2) = (tri[0] as usize, tri[1] as usize, tri[2] as usize);
         if i0 >= vertices.len() || i1 >= vertices.len() || i2 >= vertices.len() {
             continue;
@@ -102,7 +102,7 @@ pub fn compute_vertex_normals(vertices: &mut [Vertex], indices: &[u32]) {
         accum[i1] += n;
         accum[i2] += n;
     }
-    for (v, n) in vertices.iter_mut().zip(accum.into_iter()) {
+    for (v, n) in vertices.iter_mut().zip(accum) {
         let unit = if n.length_squared() > 1e-12 {
             n.normalize()
         } else {
