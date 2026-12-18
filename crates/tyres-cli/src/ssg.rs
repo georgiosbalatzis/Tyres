@@ -390,7 +390,7 @@ pub fn build_site(opts: &BuildSiteOptions) -> Result<()> {
             ),
         )
         .replace(
-            r#"<script type="module" src="/src/main.ts"></script>"#,
+            "<!--app:script-->",
             &if app_entry_name.is_empty() {
                 String::new()
             } else {
@@ -406,7 +406,7 @@ pub fn build_site(opts: &BuildSiteOptions) -> Result<()> {
             &format!("<head>\n    <meta http-equiv=\"Content-Security-Policy\" content=\"{EMBED_CSP}\" />"),
         )
         .replace(
-            r#"<link rel="stylesheet" href="/src/styles/embed.css" />"#,
+            "<!--embed:styles-->",
             &format!(r#"<link rel="stylesheet" href="{base}assets/{embed_css_name}" />"#),
         );
 
@@ -420,11 +420,11 @@ pub fn build_site(opts: &BuildSiteOptions) -> Result<()> {
             ),
         )
         .replace(
-            r#"<link rel="stylesheet" href="/src/styles/embed.css" />"#,
+            "<!--embed:styles-->",
             &format!(r#"<link rel="stylesheet" href="{base}assets/{embed_css_name}" />"#),
         )
         .replace(
-            r#"<script type="module" src="/src/embed3d.ts"></script>"#,
+            "<!--embed:script-->",
             &if embed3d_entry_name.is_empty() {
                 String::new()
             } else {

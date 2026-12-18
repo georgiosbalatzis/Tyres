@@ -1,4 +1,4 @@
-/* Season strip: compound choices by round (src/ui/embed.ts → seasonStrip). Main page and embed. */
+/* Season strip: compound choices by round (tyres-core/src/ui/embed.rs → season_strip). Main page and embed. */
 
 /* position: relative keeps the absolutely positioned screen-reader labels inside the scroller's clip. */
 .ss-scroll {

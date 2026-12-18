@@ -1,5 +1,5 @@
 {
-  "note": "URLs already classified by update-pirelli.ts; delete an entry to force a re-check.",
+  "note": "URLs already classified by tyres-cli data-update; delete an entry to force a re-check.",
   "entries": {
     "https://press.pirelli.com/2026-grand-prix-of-czechia---qualifying/": {
       "lastmod": "2026-06-22",

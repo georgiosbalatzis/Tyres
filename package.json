@@ -13,7 +13,7 @@
     "build:f1stories": "cargo run --release -p tyres-cli -- build-f1stories",
     "build:legacy-redirects": "npm run build:f1stories && cargo run --release -p tyres-cli -- legacy-redirects dist dist-legacy",
     "preview": "cargo run --release -p tyres-cli -- serve --dir dist --port 4173 --base /",
-    "lint": "cargo fmt --all -- --check && cargo clippy --workspace --all-targets",
+    "lint": "cargo fmt --all -- --check && cargo clippy --workspace --all-targets -- -D warnings",
     "format": "cargo fmt --all",
     "test": "cargo test --workspace",
     "test:e2e": "playwright test",

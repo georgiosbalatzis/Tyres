@@ -218,7 +218,8 @@ test('tyres mode keeps a selected compound across races', async ({ page }) => {
 test('every prerendered page has resolved asset URLs', async ({ request }) => {
   for (const path of ['', '2026/baku/', '2025/yas-marina/', '404.html']) {
     const body = await (await request.get(`${BASE}${path}`)).text();
-    expect(body, path).not.toContain('__VITE_ASSET__');
+    expect(body, path).not.toContain('%BASE_URL%');
+    expect(body, path).not.toContain('<!--app:');
     expect(body, path).toMatch(/rel="preload" href="\/Tyres\/assets\/ibm-plex-sans-400-600-[\w-]+\.woff2"/);
     expect(body, path).toMatch(
       /rel="preload" href="\/Tyres\/assets\/ibm-plex-sans-400-600-greek-[\w-]+\.woff2"/,

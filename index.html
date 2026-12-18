@@ -17,7 +17,6 @@
     <header class="site-header">
       <nav class="site-nav" aria-label="F1 Stories">
         <div class="shell site-nav-inner">
-          <!-- biome-ignore lint/a11y/useAnchorContent: The aria-label names the decorative wordmarks. -->
           <a class="brand" href="https://f1-stories.gr/" aria-label="F1 Stories, αρχική σελίδα">
             <img class="brand-light" src="%BASE_URL%brand/f1s-header-light.webp" srcset="%BASE_URL%brand/f1s-header-light@2x.webp 2x" alt="" width="182" height="36" />
             <img class="brand-dark" src="%BASE_URL%brand/f1s-header-dark.webp" srcset="%BASE_URL%brand/f1s-header-dark@2x.webp 2x" alt="" width="173" height="36" />
@@ -134,7 +133,6 @@
     <footer class="colophon">
       <div class="shell">
         <div class="colophon-brand">
-          <!-- biome-ignore lint/a11y/useAnchorContent: The aria-label names the decorative wordmark. -->
           <a href="https://f1-stories.gr/" class="wordmark" aria-label="F1 Stories, αρχική σελίδα"><img src="%BASE_URL%brand/f1s-header-dark.webp" srcset="%BASE_URL%brand/f1s-header-dark@2x.webp 2x" alt="" width="173" height="36" /></a>
           <p>Τεχνική ανάλυση, άποψη και ελληνική F1 κοινότητα.</p>
         </div>
@@ -161,6 +159,6 @@
     <!--app:embedDialog-->
     <p class="visually-hidden" id="announcer" aria-live="polite"></p>
     <!--app:boot-->
-    <script type="module" src="/src/main.ts"></script>
+    <!--app:script-->
   </body>
 </html>

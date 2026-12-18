@@ -1,6 +1,8 @@
 node_modules/
 dist/
 dist-legacy/
+pkg/
+/target/
 .cache/
 public/data/
 test-results/
@@ -10,11 +12,4 @@ review-sheet.html
 *.log
 .DS_Store
 .vscode/*
-.idea/workspace.xml
-.idea/shelf/
-.playwright-mcp/
-
-.impeccable/review/
-/target/
-pkg/
-
+/.idea/

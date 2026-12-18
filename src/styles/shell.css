@@ -1,5 +1,4 @@
-/* Masthead, Race Desk hero, signal band, sponsors and colophon. Mirrors f1stories.gr via Telemetry's src/index.css
-   ("Site chrome"); keep in step with them, not with the rest of this app. Every number is from the canonical pages. */
+/* Masthead, Race Desk hero, signal band, sponsors and colophon. Mirrors f1-stories.gr. */
 .shell {
   max-width: var(--shell-max);
   margin-inline: auto;
@@ -480,7 +479,7 @@
 }
 
 /* Sponsors and colophon: Telemetry's rules, renamed to this app's tokens. */
-/* Homepage partners: muted logos that take colour on interaction. Light mode continues the page paper, as on f1stories.gr.
+/* Homepage partners: muted logos that take colour on interaction. Light mode continues the page paper, as on f1-stories.gr.
    Dark mode continues the dark page: the marks are drawn for paper, so at rest they are inverted monochrome, and on
    hover or focus a paper chip carries the true colours. */
 .sponsor-strip {

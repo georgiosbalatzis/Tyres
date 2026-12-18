@@ -31,7 +31,7 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 
-/* Ink-and-paper grain, as on f1stories.gr: an inline noise tile, light theme only. */
+/* Ink-and-paper grain, as on f1-stories.gr: an inline noise tile, light theme only. */
 body::after {
   content: "";
   position: fixed;
@@ -134,7 +134,7 @@ svg {
 
 /* ------------------------------------------------------------------ scope row (race picker) */
 
-/* Underlined fields like the contact form on f1stories.gr and THE GRID's filter row. */
+/* Underlined fields like the contact form on f1-stories.gr and THE GRID's filter row. */
 .scope {
   border-bottom: 1px solid var(--c-rule);
 }
@@ -314,7 +314,7 @@ svg {
   outline: none;
 }
 
-/* Panel heading: 2px ink rule, small tracked title, optional aside, as the tables on f1stories.gr. */
+/* Panel heading: 2px ink rule, small tracked title, optional aside, as the tables on f1-stories.gr. */
 .section-title {
   display: flex;
   flex-wrap: wrap;
@@ -1333,7 +1333,7 @@ svg {
   gap: 12px 20px;
 }
 
-/* Primary action: the ink block of the f1stories.gr buttons, signal red on hover. */
+/* Primary action: the ink block of the f1-stories.gr buttons, signal red on hover. */
 .embed-copy {
   min-height: 44px;
   padding: 0 18px;

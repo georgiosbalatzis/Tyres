@@ -38,7 +38,7 @@
     U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }
 
-/* Metric-matched fallback so the swap to Plex doesn't shift layout (values from f1stories.gr). */
+/* Metric-matched fallback so the swap to Plex doesn't shift layout (values from f1-stories.gr). */
 @font-face {
   font-family: "IBM Plex Sans Fallback";
   src: local("Arial"), local("ArialMT"), local("Helvetica");
@@ -68,7 +68,7 @@
   --c-surface: #e9e3d6;
   --c-raised: #dfd9ca;
   --c-rule: #c8c8b9;
-  /* Rules that close a section: full ink, like the f1stories.gr masthead strip. */
+  /* Rules that close a section: full ink, like the f1-stories.gr masthead strip. */
   --c-rule-strong: var(--c-ink);
   /* Boundaries of interactive controls: ≥ 3:1 against every neutral surface (WCAG 1.4.11). */
   --c-control: #73766a;
@@ -168,7 +168,7 @@
 }
 
 /* Charcoal tokens: the dark theme, the always-dark 3D bench in either theme, and an
-   article embed opened as …/#dark (the f1stories.gr theme bridge sets that fragment; no script in the embed). */
+   article embed opened as …/#dark (the f1-stories.gr theme bridge sets that fragment; no script in the embed). */
 :root[data-theme="dark"],
 .canvas-host,
 .e-root:target {

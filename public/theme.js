@@ -1,5 +1,5 @@
-// Mirrors f1StoriesPage/scripts/theme-init.js: stored 'f1stories-theme' → OS preference → dark.
-// Shared with Telemetry, Ghost Car and BetCast (same github.io origin). Written only when the reader presses the toggle.
+// Mirrors f1StoriesPage/site/scripts/theme-init.js: stored 'f1stories-theme' → OS preference → dark.
+// Shared across the F1 Stories Race Desk products. Written only when the reader presses the toggle.
 // Plain script loaded blocking in <head> so the right theme paints first; the CSP allows same-origin scripts only.
 (() => {
   const root = document.documentElement;

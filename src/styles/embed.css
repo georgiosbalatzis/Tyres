@@ -7,7 +7,7 @@
 /*
  * Article embeds. Rule: every row has a fixed height and never wraps (long text is clipped with an
  * ellipsis), so a panel is exactly as tall at 300 px as at 968 px and a fixed iframe height fits.
- * Paper background matches f1stories.gr's light article page.
+ * Paper background matches f1-stories.gr's light article page.
  */
 
 *,

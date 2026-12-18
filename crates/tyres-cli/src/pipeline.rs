@@ -216,11 +216,37 @@ async fn polite_pirelli_get(
 
 /* ------------------------------------------------------------------ data:update */
 
+const PIRELLI_INDEX_NOTE: &str =
+    "URLs already classified by tyres-cli data-update; delete an entry to force a re-check.";
+
+#[derive(Debug, Clone, Serialize, Deserialize)]
+struct PirelliIndex {
+    #[serde(default = "default_index_note")]
+    note: String,
+    #[serde(default)]
+    entries: BTreeMap<String, IndexEntry>,
+}
+
+fn default_index_note() -> String {
+    PIRELLI_INDEX_NOTE.to_string()
+}
+
+impl Default for PirelliIndex {
+    fn default() -> Self {
+        Self {
+            note: default_index_note(),
+            entries: BTreeMap::new(),
+        }
+    }
+}
+
 #[derive(Debug, Clone, Serialize, Deserialize)]
 struct IndexEntry {
     kind: String,
     #[serde(default, skip_serializing_if = "Option::is_none")]
     lastmod: Option<String>,
+    #[serde(rename = "checkedAt", default, skip_serializing_if = "Option::is_none")]
+    checked_at: Option<String>,
     #[serde(default, skip_serializing_if = "Option::is_none")]
     id: Option<String>,
     #[serde(default, skip_serializing_if = "Option::is_none")]
@@ -239,10 +265,11 @@ pub async fn update_pirelli(
         root.join("data/reference/circuits.json"),
     )?)?;
     let index_path = root.join("data/sources/pirelli-index.json");
-    let mut index: BTreeMap<String, IndexEntry> = if index_path.exists() {
-        serde_json::from_str(&fs::read_to_string(&index_path)?).unwrap_or_default()
+    let mut index: PirelliIndex = if index_path.exists() {
+        serde_json::from_str(&fs::read_to_string(&index_path)?)
+            .with_context(|| format!("parsing {}", index_path.display()))?
     } else {
-        BTreeMap::new()
+        PirelliIndex::default()
     };
 
     let client = http_client(20)?;
@@ -284,7 +311,7 @@ pub async fn update_pirelli(
             if !lastmod.is_empty() && lastmod.as_str() < since.as_str() {
                 continue;
             }
-            if let Some(prev) = index.get(&loc) {
+            if let Some(prev) = index.entries.get(&loc) {
                 if prev.kind == "other" {
                     continue;
                 }
@@ -312,11 +339,12 @@ pub async fn update_pirelli(
             Err(e) => {
                 let msg = format!("{url}: {e}");
                 errors.push(msg.clone());
-                index.insert(
+                index.entries.insert(
                     url.clone(),
                     IndexEntry {
                         kind: "error".into(),
                         lastmod: lastmod.clone(),
+                        checked_at: Some(retrieved_at.clone()),
                         id: None,
                         error: Some(e.to_string()),
                     },
@@ -352,21 +380,23 @@ pub async fn update_pirelli(
                 )?;
                 written += 1;
             }
-            index.insert(
+            index.entries.insert(
                 url.clone(),
                 IndexEntry {
                     kind: "preview".into(),
                     lastmod: lastmod.clone(),
+                    checked_at: Some(retrieved_at.clone()),
                     id: Some(rec.id),
                     error: None,
                 },
             );
         } else {
-            index.insert(
+            index.entries.insert(
                 url.clone(),
                 IndexEntry {
                     kind: "other".into(),
                     lastmod: lastmod.clone(),
+                    checked_at: Some(retrieved_at.clone()),
                     id: None,
                     error: None,
                 },
@@ -1412,4 +1442,76 @@ pub fn render_og_images(root: &Path, out_dir: &Path, base: &str) -> Result<()> {
         bail!("render-pngs.mjs exited with {status}");
     }
     Ok(())
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use std::path::PathBuf;
+
+    fn repo_root() -> PathBuf {
+        Path::new(env!("CARGO_MANIFEST_DIR"))
+            .parent()
+            .unwrap()
+            .parent()
+            .unwrap()
+            .to_path_buf()
+    }
+
+    #[test]
+    fn parses_pirelli_index_file() {
+        let root = repo_root();
+        let raw = fs::read_to_string(root.join("data/sources/pirelli-index.json")).unwrap();
+        let idx: PirelliIndex = serde_json::from_str(&raw).unwrap();
+        assert!(!idx.entries.is_empty());
+    }
+
+    #[test]
+    fn parses_pirelli_html_fixtures() {
+        let root = repo_root();
+        let circuits_ref: CircuitsRef = serde_json::from_str(
+            &fs::read_to_string(root.join("data/reference/circuits.json")).unwrap(),
+        )
+        .unwrap();
+        let fixtures = root.join("tests/fixtures/pirelli");
+        let retrieved = "2026-10-01T00:00:00Z";
+
+        let bh26 = parse_pirelli_preview(
+            "https://press.pirelli.com/bh26-preview/",
+            &fs::read_to_string(fixtures.join("bh26-preview.html")).unwrap(),
+            &circuits_ref.circuits,
+            retrieved,
+        )
+        .expect("bh26-preview should parse");
+        assert_eq!(bh26.id, "2026-bh");
+        assert_eq!(bh26.season, 2026);
+        assert!(bh26.compounds.is_some());
+
+        let az26 = parse_pirelli_preview(
+            "https://press.pirelli.com/az26-preview/",
+            &fs::read_to_string(fixtures.join("az26-preview.html")).unwrap(),
+            &circuits_ref.circuits,
+            retrieved,
+        )
+        .expect("az26-preview should parse");
+        assert_eq!(az26.id, "2026-az");
+        assert_eq!(az26.season, 2026);
+
+        let bh23 = parse_pirelli_preview(
+            "https://press.pirelli.com/bh23-preview/",
+            &fs::read_to_string(fixtures.join("bh23-preview.html")).unwrap(),
+            &circuits_ref.circuits,
+            retrieved,
+        )
+        .expect("bh23-preview should parse");
+        assert_eq!(bh23.id, "2023-bh");
+
+        let az26_race = parse_pirelli_preview(
+            "https://press.pirelli.com/az26-race/",
+            &fs::read_to_string(fixtures.join("az26-race.html")).unwrap(),
+            &circuits_ref.circuits,
+            retrieved,
+        );
+        assert!(az26_race.is_none(), "post-race report is not a preview");
+    }
 }

@@ -110,7 +110,7 @@ fn eval_dir_light(
     return (diff + spec) * radiance * ndl;
 }
 
-// Khronos PBR Neutral tone mapping (matches Three.js NeutralToneMapping).
+// Khronos PBR Neutral tone mapping.
 fn pbr_neutral_tonemap(color_in: vec3<f32>) -> vec3<f32> {
     let start_compression = 0.8 - 0.04;
     let desaturation = 0.15;
@@ -160,7 +160,7 @@ fn fs_main(in: VertexOut, @builtin(front_facing) front_facing: bool) -> @locatio
     let metal = clamp(obj.flags.x, 0.0, 1.0);
     var emissive = vec3<f32>(0.0);
 
-    // Demand shader on procedural tyres (mirrors src/three/tyre.ts).
+    // Demand shader on procedural tyres.
     if (obj.flags.y > 0.5) {
         let v_axial = in.extra.x;
         let v_tread = in.extra.y;

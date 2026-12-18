@@ -8,7 +8,7 @@ const STATUS_EL = {
   fixture: 'Δοκιμαστικά δεδομένα',
 } as const;
 
-/** The shared f1stories.gr shell: global nav, Race Desk switcher, signal band, sponsors and colophon. */
+/** The shared f1-stories.gr shell: global nav, Race Desk switcher, signal band, sponsors and colophon. */
 
 const NAV = [
   ['Αρχική', 'https://f1-stories.gr/'],
