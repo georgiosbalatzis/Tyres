@@ -630,7 +630,7 @@ pub fn render_season_embed(template: &str, ctx: &SeasonEmbedContext<'_>) -> Stri
         *counts.entry(r.status).or_insert(0) += 1;
     }
     let mut sorted = ctx.races.to_vec();
-    sorted.sort_by(|a, b| b.round.unwrap_or(0).cmp(&a.round.unwrap_or(0)));
+    sorted.sort_by_key(|a| std::cmp::Reverse(a.round.unwrap_or(0)));
     let canonical = match sorted.first() {
         Some(latest) => join_url(ctx.site_url, &race_path("", latest.season, &latest.slug)),
         None => ctx.site_url.to_string(),

@@ -277,7 +277,7 @@ pub fn build_data(opts: &BuildDataOptions) -> Result<BuildDataResult> {
         .collect::<BTreeSet<_>>()
         .into_iter()
         .collect();
-    years.sort_by(|a, b| b.cmp(a));
+    years.sort_by_key(|&y| std::cmp::Reverse(y));
 
     let manifest = Manifest {
         schema_version: SCHEMA_VERSION,
