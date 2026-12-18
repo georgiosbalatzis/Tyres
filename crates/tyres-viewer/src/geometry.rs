@@ -137,8 +137,6 @@ pub fn merge_meshes(parts: Vec<MeshData>) -> MeshData {
     MeshData { vertices, indices }
 }
 
-/* ------------------------------------------------------------------ tyre lathe */
-
 #[derive(Debug, Clone, Copy)]
 pub struct TyreSpec {
     pub radius: f32,
@@ -378,8 +376,6 @@ pub fn contact_shadow_quad(length: f32, width: f32) -> MeshData {
     MeshData { vertices, indices }
 }
 
-/* ------------------------------------------------------------------ circuit ribbon */
-
 const EXTENT_X: f32 = 5.4;
 const EXTENT_Z: f32 = 3.4;
 
@@ -445,8 +441,6 @@ pub fn ribbon_geometry(track: &TrackShape, half_width: f32, height: f32) -> Mesh
     compute_vertex_normals(&mut vertices, &indices);
     MeshData { vertices, indices }
 }
-
-/* ------------------------------------------------------------------ procedural car fallback */
 
 pub struct CarPart {
     pub mesh: MeshData,

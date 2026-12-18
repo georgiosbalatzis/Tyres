@@ -150,8 +150,6 @@ a:hover {
   font-weight: 400;
 }
 
-/* ---------- identity (summary) */
-
 .e-identity {
   height: 58px;
   margin-bottom: 8px;
@@ -169,8 +167,6 @@ a:hover {
   font-size: 13px;
   line-height: 22px;
 }
-
-/* ---------- compounds */
 
 .e-compounds {
   display: grid;
@@ -250,8 +246,6 @@ a:hover {
   line-height: 18px;
 }
 
-/* ---------- ratings */
-
 .e-ratings {
   max-width: 560px;
 }
@@ -281,8 +275,6 @@ a:hover {
   font-size: 12px;
   font-weight: 400;
 }
-
-/* ---------- setup pairs */
 
 .e-pair {
   height: 52px;
@@ -324,8 +316,6 @@ a:hover {
   font-weight: 600;
   line-height: 32px;
 }
-
-/* ---------- circuit */
 
 .e-map {
   display: block;
@@ -378,8 +368,6 @@ p.e-map {
   font-size: 15px;
   font-weight: 600;
 }
-
-/* ---------- tyre demand (derived): 2×2 at every width, so the height never changes */
 
 .e-demand {
   display: grid;
@@ -477,8 +465,6 @@ p.e-map {
   -webkit-box-orient: vertical;
   -webkit-line-clamp: 3;
 }
-
-/* ---------- 3D embed: tabs, fixed-height bench, readout (same height before and after the 3D loads) */
 
 .e-modes {
   display: flex;
@@ -654,8 +640,6 @@ p.e-map {
   outline-offset: 2px;
 }
 
-/* ---------- season strip: a scrollbar that is always there keeps the height constant */
-
 /* Header row + compound rows + room for a classic (non-overlay) scrollbar. */
 .e .ss-scroll {
   height: calc(26px + var(--rows) * 29px + 16px);
@@ -669,8 +653,6 @@ p.e-map {
   height: 20px;
   overflow: hidden;
 }
-
-/* ---------- footer: provenance, always visible */
 
 .e-foot {
   display: grid;

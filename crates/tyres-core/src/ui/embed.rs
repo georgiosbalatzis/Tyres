@@ -485,8 +485,6 @@ pub fn render_embed(template: &str, ctx: &EmbedContext<'_>) -> String {
     )
 }
 
-/* ------------------------------------------------------------------ season strip */
-
 fn compound_number(id: &str) -> Option<u32> {
     let rest = id.strip_prefix('C')?;
     if !rest.is_empty() && rest.len() <= 2 && rest.chars().all(|c| c.is_ascii_digit()) {
@@ -667,8 +665,6 @@ pub fn render_season_embed(template: &str, ctx: &SeasonEmbedContext<'_>) -> Stri
         },
     )
 }
-
-/* ------------------------------------------------------------------ 3D embed readout */
 
 pub fn embed_readout(
     r: &RaceRecord,

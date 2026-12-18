@@ -3,15 +3,10 @@ name = "tyres-core"
 edition.workspace = true
 version.workspace = true
 
-[features]
-default = []
-schema = ["dep:schemars"]
-
 [dependencies]
 chrono.workspace = true
 chrono-tz.workspace = true
 regex.workspace = true
-schemars = { workspace = true, optional = true }
 serde.workspace = true
 serde_json.workspace = true
 url.workspace = true

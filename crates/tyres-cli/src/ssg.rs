@@ -239,7 +239,6 @@ pub fn build_site(opts: &BuildSiteOptions) -> Result<()> {
     let site_url = normalize_base(&opts.site_url);
     let data_out = opts.root.join("public/data");
 
-    // 1. Build validated data into public/data/
     let data_res = build_data(&BuildDataOptions {
         root: opts.root.clone(),
         out_dir: data_out.clone(),
@@ -259,7 +258,6 @@ pub fn build_site(opts: &BuildSiteOptions) -> Result<()> {
         data_res.problems.len()
     );
 
-    // 2. Clean out_dir & copy public/
     if opts.out_dir.exists() {
         fs::remove_dir_all(&opts.out_dir)?;
     }
@@ -267,7 +265,6 @@ pub fn build_site(opts: &BuildSiteOptions) -> Result<()> {
     fs::create_dir_all(&assets_dir)?;
     copy_dir_all(&opts.root.join("public"), &opts.out_dir)?;
 
-    // 3. Hash and copy fonts into dist/assets/
     let fonts_dir = opts.root.join("src/assets/fonts");
     let mut font_map: HashMap<String, String> = HashMap::new();
     for entry in fs::read_dir(&fonts_dir)? {
@@ -283,7 +280,6 @@ pub fn build_site(opts: &BuildSiteOptions) -> Result<()> {
         }
     }
 
-    // 4. Bundle and hash CSS (main & embed)
     let styles_dir = opts.root.join("src/styles");
     let rewrite_fonts = |css: &str| -> String {
         RE_FONT_URL
@@ -312,7 +308,6 @@ pub fn build_site(opts: &BuildSiteOptions) -> Result<()> {
     let embed_css_name = format!("embed-{}.css", short_hash(embed_css.as_bytes()));
     fs::write(assets_dir.join(&embed_css_name), embed_css.as_bytes())?;
 
-    // 5. Build WASM crates (tyres-web & tyres-viewer) and emit hashed ES bootloaders
     let pkg_root = opts.root.join("pkg");
     let (app_entry_name, embed3d_entry_name) = if opts.skip_wasm {
         (String::new(), String::new())
@@ -364,7 +359,6 @@ pub fn build_site(opts: &BuildSiteOptions) -> Result<()> {
         (app_loader_name, embed3d_loader_name)
     };
 
-    // 6. Prepare HTML templates
     let preload_fonts = [
         "ibm-plex-sans-400-600.woff2",
         "ibm-plex-sans-400-600-greek.woff2",
@@ -434,7 +428,6 @@ pub fn build_site(opts: &BuildSiteOptions) -> Result<()> {
             },
         );
 
-    // 7. Load dataset from public/data/ and prerender all pages + embeds
     let manifest: Manifest = load_json_opt(&data_out.join("manifest.json"), parse_manifest)?
         .ok_or_else(|| anyhow::anyhow!("public/data/manifest.json missing"))?;
     let mut records_map: HashMap<String, RaceRecord> = HashMap::new();
@@ -484,7 +477,6 @@ pub fn build_site(opts: &BuildSiteOptions) -> Result<()> {
         .and_then(|id| tracks_map.get(id));
     let latest_weekend = weekends_map.get(latest_id);
 
-    // index.html
     fs::write(
         opts.out_dir.join("index.html"),
         render_page(
@@ -504,7 +496,6 @@ pub fn build_site(opts: &BuildSiteOptions) -> Result<()> {
         ),
     )?;
 
-    // 404.html
     fs::write(
         opts.out_dir.join("404.html"),
         render_page(
@@ -524,7 +515,6 @@ pub fn build_site(opts: &BuildSiteOptions) -> Result<()> {
         ),
     )?;
 
-    // Per-race pages + article embeds
     let mut race_pages = 0usize;
     let mut embed_pages = 0usize;
     for y in &manifest.years {
@@ -590,7 +580,6 @@ pub fn build_site(opts: &BuildSiteOptions) -> Result<()> {
             }
         }
 
-        // Season embeds
         for lang in EMBED_LANGS {
             let srel = season_embed_path("", lang, y.year);
             let sdir = opts.out_dir.join(&srel);

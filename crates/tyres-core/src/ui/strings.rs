@@ -336,8 +336,6 @@ impl Strings {
     }
 }
 
-/* ------------------------------------------------------------------ locale formatting */
-
 const MONTHS_EL_SHORT: [&str; 12] = [
     "Ιαν", "Φεβ", "Μαρ", "Απρ", "Μαΐ", "Ιουν", "Ιουλ", "Αυγ", "Σεπ", "Οκτ", "Νοε", "Δεκ",
 ];
@@ -568,8 +566,6 @@ pub fn region_name(lang: EmbedLang, code: &str) -> String {
         EmbedLang::En => pair.1.to_string(),
     }
 }
-
-/* ------------------------------------------------------------------ Greek main page copy */
 
 pub const PAGE_HERO_DESCRIPTOR: &str = "Ελαστικά & απαιτήσεις πίστας";
 pub const PAGE_HERO_TAGLINE: &str = "Κάθε γόμα, μια ιστορία.";

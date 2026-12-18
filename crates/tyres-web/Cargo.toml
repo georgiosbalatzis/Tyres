@@ -7,7 +7,6 @@ version.workspace = true
 crate-type = ["cdylib", "rlib"]
 
 [dependencies]
-chrono.workspace = true
 console_error_panic_hook.workspace = true
 js-sys.workspace = true
 serde.workspace = true
@@ -29,7 +28,6 @@ web-sys = { workspace = true, features = [
     "HtmlAnchorElement",
     "HtmlButtonElement",
     "HtmlDialogElement",
-    "HtmlDocument",
     "HtmlElement",
     "HtmlIFrameElement",
     "HtmlInputElement",
@@ -48,7 +46,6 @@ web-sys = { workspace = true, features = [
     "RequestInit",
     "Response",
     "ScrollBehavior",
-    "ScrollIntoViewOptions",
     "ScrollToOptions",
     "Url",
     "Window",

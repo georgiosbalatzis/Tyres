@@ -276,7 +276,6 @@ struct ViewerState {
     height: u32,
     aspect: f32,
 
-    // Content
     record: RaceRecord,
     track: Option<TrackShape>,
     view: ViewState,
@@ -292,7 +291,6 @@ struct ViewerState {
     circuit_drawn_for: Option<String>,
     rim_intensity: f32,
 
-    // Camera & orbit controls
     cam_pos: Vec3,
     cam_target: Vec3,
     min_dist: f32,
@@ -304,20 +302,17 @@ struct ViewerState {
     auto_rotate_active: bool,
     resume_timer: Option<i32>,
 
-    // Tweens
     cam_tween: Option<CameraTween>,
     car_tyre_tweens: HashMap<Corner, TyreTween>,
     bench_tweens: [Option<BenchTween>; 3],
     circuit_tween: Option<ScalarTween>,
     rim_tween: Option<ScalarTween>,
 
-    // Pointer / touch drag state
     dragging: bool,
     down_xy: Option<(f32, f32)>,
     last_xy: (f32, f32),
     last_pinch: Option<f32>,
 
-    // Lifecycle
     raf_id: Option<i32>,
     last_frame_ms: f64,
     on_screen: bool,
@@ -640,7 +635,6 @@ impl ViewerState {
         let dt = ((now - self.last_frame_ms) / 1000.0).clamp(0.0, 0.05) as f32;
         self.last_frame_ms = now;
 
-        // Camera tween
         if let Some(tw) = self.cam_tween.clone() {
             let k = ((now - tw.t0) / tw.dur).clamp(0.0, 1.0) as f32;
             let e = ease_out_cubic(k);
@@ -654,7 +648,6 @@ impl ViewerState {
                 self.cam_tween = None;
             }
         } else {
-            // Damped orbit + auto-rotate
             let mut d_theta = self.vel_theta;
             if self.auto_rotate_active && !self.dragging {
                 d_theta += 0.9 * 0.25 * dt;
@@ -678,7 +671,6 @@ impl ViewerState {
             }
         }
 
-        // Car tyre tweens
         let mut done_corners = Vec::new();
         for tyre in &mut self.car.tyres {
             if let Some(tw) = self.car_tyre_tweens.get(&tyre.corner) {
@@ -696,7 +688,6 @@ impl ViewerState {
             self.car_tyre_tweens.remove(&c);
         }
 
-        // Bench tyre tweens
         for i in 0..3 {
             if let Some(tw) = self.bench_tweens[i].clone() {
                 let k = ((now - tw.t0) / tw.dur).clamp(0.0, 1.0) as f32;
@@ -711,7 +702,6 @@ impl ViewerState {
             }
         }
 
-        // Circuit draw-on tween
         if let Some(tw) = self.circuit_tween.clone() {
             let k = ((now - tw.t0) / tw.dur).clamp(0.0, 1.0) as f32;
             if let Some(c) = self.circuit.as_mut() {
@@ -722,7 +712,6 @@ impl ViewerState {
             }
         }
 
-        // Rim-light race-switch pulse
         if let Some(tw) = self.rim_tween.clone() {
             let k = ((now - tw.t0) / tw.dur).clamp(0.0, 1.0) as f32;
             self.rim_intensity = 2.6 + (ease_out_cubic(k) * std::f32::consts::PI).sin() * 1.4;
@@ -827,7 +816,6 @@ impl ViewerState {
         self.queue
             .write_buffer(&self.cam_buf, 0, bytemuck::bytes_of(&cam_u));
 
-        // Build draw list and pack ObjectUniform slots
         let mats = car_materials();
         enum DrawTarget {
             CarBody(usize),
@@ -1544,7 +1532,6 @@ pub async fn create(
         }],
     });
 
-    // Load GLB car model (or procedural fallback on failure)
     let built_car = load_car_model(&cfg.base).await;
     let car = upload_car(&device, built_car);
     let car_shadow = GpuMesh::from_data(&device, &contact_shadow_quad(6.4, 2.6));
@@ -1626,7 +1613,6 @@ pub async fn create(
         io: None,
     }));
 
-    // Initial layout & opening settle animation
     {
         let mut s = state.borrow_mut();
         s.rebuild_circuit();
@@ -1643,7 +1629,6 @@ pub async fn create(
         s.render();
     }
 
-    // Bind pointer, wheel, touch, keyboard, resize, intersection, visibility & context-lost listeners
     bind_viewer_events(&state);
 
     let _ = on_ready.call0(&JsValue::NULL);
@@ -1656,7 +1641,6 @@ fn bind_viewer_events(st: &Rc<RefCell<ViewerState>>) {
     let canvas = st.borrow().canvas.clone();
     let host = st.borrow().host.clone();
 
-    // Pointer down (mouse drag + tap picking)
     {
         let st_c = st.clone();
         let cb = Closure::<dyn FnMut(PointerEvent)>::new(move |e: PointerEvent| {
@@ -1677,7 +1661,6 @@ fn bind_viewer_events(st: &Rc<RefCell<ViewerState>>) {
         cb.forget();
     }
 
-    // Pointer move
     {
         let st_c = st.clone();
         let cb = Closure::<dyn FnMut(PointerEvent)>::new(move |e: PointerEvent| {
@@ -1704,7 +1687,6 @@ fn bind_viewer_events(st: &Rc<RefCell<ViewerState>>) {
         cb.forget();
     }
 
-    // Pointer up (end drag + ray pick on short tap)
     {
         let st_c = st.clone();
         let cb = Closure::<dyn FnMut(PointerEvent)>::new(move |e: PointerEvent| {
@@ -1731,7 +1713,6 @@ fn bind_viewer_events(st: &Rc<RefCell<ViewerState>>) {
         cb.forget();
     }
 
-    // Wheel zoom
     {
         let st_c = st.clone();
         let cb = Closure::<dyn FnMut(WheelEvent)>::new(move |e: WheelEvent| {
@@ -1749,7 +1730,6 @@ fn bind_viewer_events(st: &Rc<RefCell<ViewerState>>) {
         cb.forget();
     }
 
-    // Two-finger touch rotate & pinch zoom (1-finger scrolls page)
     {
         let st_c = st.clone();
         let cb = Closure::<dyn FnMut(TouchEvent)>::new(move |e: TouchEvent| {
@@ -1793,7 +1773,6 @@ fn bind_viewer_events(st: &Rc<RefCell<ViewerState>>) {
         cb.forget();
     }
 
-    // Keyboard controls
     {
         let st_c = st.clone();
         let cb = Closure::<dyn FnMut(KeyboardEvent)>::new(move |e: KeyboardEvent| {
@@ -1850,7 +1829,6 @@ fn bind_viewer_events(st: &Rc<RefCell<ViewerState>>) {
         cb.forget();
     }
 
-    // ResizeObserver
     {
         let st_c = st.clone();
         let cb = Closure::<dyn FnMut(Array)>::new(move |_: Array| {
@@ -1871,7 +1849,6 @@ fn bind_viewer_events(st: &Rc<RefCell<ViewerState>>) {
         cb.forget();
     }
 
-    // IntersectionObserver
     {
         let st_c = st.clone();
         let cb = Closure::<dyn FnMut(Array)>::new(move |entries: Array| {
@@ -1894,7 +1871,6 @@ fn bind_viewer_events(st: &Rc<RefCell<ViewerState>>) {
         cb.forget();
     }
 
-    // visibilitychange
     {
         let st_c = st.clone();
         let cb = Closure::<dyn FnMut(Event)>::new(move |_: Event| {
@@ -1906,7 +1882,6 @@ fn bind_viewer_events(st: &Rc<RefCell<ViewerState>>) {
         cb.forget();
     }
 
-    // webglcontextlost
     {
         let st_c = st.clone();
         let cb = Closure::<dyn FnMut(Event)>::new(move |e: Event| {

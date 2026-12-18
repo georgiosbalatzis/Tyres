@@ -132,8 +132,6 @@ svg {
   color: var(--c-text-2);
 }
 
-/* ------------------------------------------------------------------ scope row (race picker) */
-
 /* Underlined fields like the contact form on f1-stories.gr and THE GRID's filter row. */
 .scope {
   border-bottom: 1px solid var(--c-rule);
@@ -306,8 +304,6 @@ svg {
   font-size: 14px;
 }
 
-/* ------------------------------------------------------------------ stage */
-
 .stage {
   display: block;
   padding-bottom: 48px;
@@ -348,8 +344,6 @@ svg {
 .panel {
   margin-top: 40px;
 }
-
-/* ------------------------------------------------------------------ context row (key figures) */
 
 .context-row {
   padding-top: 24px;
@@ -476,8 +470,6 @@ svg {
   }
 }
 
-/* ------------------------------------------------------------------ tabs (modes) */
-
 /* Underlined below the label with a 3px signal bar. The Race Desk switcher marks its current item above. */
 .tab-strip {
   display: flex;
@@ -518,8 +510,6 @@ svg {
 .mode:focus-visible {
   outline-offset: -4px;
 }
-
-/* ------------------------------------------------------------------ layout: stage + Δελτίο ελαστικών */
 
 .desk-layout {
   display: grid;
@@ -576,8 +566,6 @@ svg {
     border-left: 1px solid var(--c-rule);
   }
 }
-
-/* ------------------------------------------------------------------ viewport (the always-dark bench lives in bench.css) */
 
 .view-tools {
   position: absolute;
@@ -660,8 +648,6 @@ svg {
 .stage[data-mode="data"] .view-tools {
   display: none;
 }
-
-/* ------------------------------------------------------------------ readout: sub-views, corners, derived note */
 
 .readout {
   display: grid;
@@ -789,8 +775,6 @@ svg {
   }
 }
 
-/* ------------------------------------------------------------------ data table (Πίνακας) */
-
 .data-panel {
   overflow-x: auto;
 }
@@ -872,8 +856,6 @@ svg {
     display: none;
   }
 }
-
-/* ------------------------------------------------------------------ aside: ratings, setup, compounds */
 
 .rating-list {
   display: grid;
@@ -1077,8 +1059,6 @@ svg {
   font-weight: 600;
 }
 
-/* ------------------------------------------------------------------ source (title block as a ruled row) */
-
 .tb {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -1152,8 +1132,6 @@ svg {
   }
 }
 
-/* ------------------------------------------------------------------ archive */
-
 .archive {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
@@ -1199,8 +1177,6 @@ svg {
   font-size: 12px;
 }
 
-/* ------------------------------------------------------------------ race-change transition (neutral technical state) */
-
 .stage :is(#r-specs, #r-ratings, #r-setup, #r-compounds, #r-source, #r-readout),
 #r-identity {
   transition: opacity var(--t-mid) var(--ease-out);
@@ -1210,8 +1186,6 @@ svg {
   opacity: 0.25;
   transition: opacity var(--t-fast) linear;
 }
-
-/* ------------------------------------------------------------------ embed dialog (author tool) */
 
 .embed-dialog {
   width: min(760px, 100% - 2 * var(--gutter));

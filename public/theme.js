@@ -1,10 +1,9 @@
-// Mirrors f1StoriesPage/site/scripts/theme-init.js: stored 'f1stories-theme' → OS preference → dark.
-// Shared across the F1 Stories Race Desk products. Written only when the reader presses the toggle.
-// Plain script loaded blocking in <head> so the right theme paints first; the CSP allows same-origin scripts only.
+// Sets data-theme before first paint: stored 'f1stories-theme', then OS preference, then dark.
+// Loaded blocking in <head> as an external file so the CSP needs no 'unsafe-inline'.
 (() => {
   const root = document.documentElement;
   const KEY = 'f1stories-theme';
-  const LEGACY = 'theme'; // this app's pre-redesign key: copied once when KEY is absent, then removed
+  const LEGACY = 'theme';
   const BG = { light: '#f2eee4', dark: '#1b1a19' };
   const valid = (v) => v === 'light' || v === 'dark';
   let stored = null;

@@ -1,7 +1,7 @@
 {
   "name": "f1-stories-tyre-intelligence",
   "version": "1.0.0",
-  "description": "Unofficial interactive visualisation of Pirelli Formula 1 race-weekend tyre data. Rust + WebAssembly + wgpu static site for GitHub Pages.",
+  "description": "Interactive Formula 1 tyre compound, circuit demand and weekend forecast reference for F1 Stories.",
   "private": true,
   "type": "module",
   "engines": {
@@ -23,9 +23,6 @@
     "data:update": "cargo run --release -p tyres-cli -- data-update",
     "data:review": "cargo run --release -p tyres-cli -- data-review",
     "data:verify": "cargo run --release -p tyres-cli -- data-verify",
-    "data:check-sources": "cargo run --release -p tyres-cli -- data-check-sources",
-    "site:check": "cargo run --release -p tyres-cli -- site-check",
-    "track:import": "cargo run --release -p tyres-cli -- track-import",
     "weekend:update": "cargo run --release -p tyres-cli -- weekend-update"
   },
   "devDependencies": {

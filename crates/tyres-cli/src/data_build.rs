@@ -4,7 +4,6 @@ use std::path::{Path, PathBuf};
 
 use anyhow::{Result, bail};
 use chrono::{NaiveDate, SecondsFormat, Utc};
-use schemars::schema_for;
 use serde_json::Value;
 use tyres_core::domain::schema::{
     DataStatus, Manifest, ManifestRace, ManifestYear, RaceRecord, SCHEMA_VERSION, TrackShape,
@@ -157,7 +156,6 @@ pub fn build_data(opts: &BuildDataOptions) -> Result<BuildDataResult> {
         records.push(record);
     }
 
-    // Unique season/slug
     let mut seen_slugs: HashMap<String, String> = HashMap::new();
     let mut deduped = Vec::with_capacity(records.len());
     for r in records {
@@ -174,7 +172,6 @@ pub fn build_data(opts: &BuildDataOptions) -> Result<BuildDataResult> {
     }
     let mut records = deduped;
 
-    // Weekends
     let mut weekends: BTreeMap<String, Weekend> = BTreeMap::new();
     for (id, file) in json_files(&data_dir.join("weekends")) {
         match read_json(&file)
@@ -211,7 +208,6 @@ pub fn build_data(opts: &BuildDataOptions) -> Result<BuildDataResult> {
         }
     }
 
-    // Duplicate rounds warning
     let mut rounds: HashMap<String, String> = HashMap::new();
     for r in &records {
         if let Some(round) = r.round {
@@ -227,7 +223,6 @@ pub fn build_data(opts: &BuildDataOptions) -> Result<BuildDataResult> {
         }
     }
 
-    // Tracks
     let mut tracks: BTreeMap<String, TrackShape> = BTreeMap::new();
     for (id, file) in json_files(&data_dir.join("tracks")) {
         match read_json(&file)
@@ -347,34 +342,6 @@ pub fn build_data(opts: &BuildDataOptions) -> Result<BuildDataResult> {
         fs::write(
             opts.out_dir.join("weekends").join(format!("{}.json", r.id)),
             serde_json::to_string(&w)?,
-        )?;
-    }
-
-    // Keep published JSON Schemas in sync with Rust domain types
-    let schemas_dir = data_dir.join("schemas");
-    fs::create_dir_all(&schemas_dir)?;
-    let schemas = [
-        (
-            "race",
-            serde_json::to_string_pretty(&schema_for!(RaceRecord))?,
-        ),
-        (
-            "track",
-            serde_json::to_string_pretty(&schema_for!(TrackShape))?,
-        ),
-        (
-            "manifest",
-            serde_json::to_string_pretty(&schema_for!(Manifest))?,
-        ),
-        (
-            "weekend",
-            serde_json::to_string_pretty(&schema_for!(Weekend))?,
-        ),
-    ];
-    for (name, json) in schemas {
-        fs::write(
-            schemas_dir.join(format!("{name}.schema.json")),
-            format!("{json}\n"),
         )?;
     }
 

@@ -754,7 +754,6 @@ fn on_pick(st: &Rc<RefCell<AppState>>, payload: &str) {
 }
 
 fn bind_events(st: &Rc<RefCell<AppState>>) {
-    // #year change
     if let Some(el) = by_id("year") {
         let st_c = st.clone();
         let cb = Closure::<dyn FnMut(Event)>::new(move |e: Event| {
@@ -786,7 +785,6 @@ fn bind_events(st: &Rc<RefCell<AppState>>) {
         cb.forget();
     }
 
-    // #race change
     if let Some(el) = by_id("race") {
         let st_c = st.clone();
         let cb = Closure::<dyn FnMut(Event)>::new(move |e: Event| {
@@ -802,7 +800,6 @@ fn bind_events(st: &Rc<RefCell<AppState>>) {
         cb.forget();
     }
 
-    // #prev / #next
     for id in ["prev", "next"] {
         if let Some(el) = by_id(id) {
             let st_c = st.clone();
@@ -827,7 +824,6 @@ fn bind_events(st: &Rc<RefCell<AppState>>) {
         }
     }
 
-    // .archive links
     if let Some(el) = qs(".archive") {
         let st_c = st.clone();
         let cb = Closure::<dyn FnMut(Event)>::new(move |e: Event| {
@@ -883,7 +879,6 @@ fn bind_events(st: &Rc<RefCell<AppState>>) {
         cb.forget();
     }
 
-    // popstate
     {
         let st_c = st.clone();
         let cb = Closure::<dyn FnMut(Event)>::new(move |_: Event| {
@@ -909,7 +904,6 @@ fn bind_events(st: &Rc<RefCell<AppState>>) {
         cb.forget();
     }
 
-    // #main click delegation
     if let Some(el) = by_id("main") {
         let st_c = st.clone();
         let cb = Closure::<dyn FnMut(Event)>::new(move |e: Event| {
@@ -988,7 +982,6 @@ fn bind_events(st: &Rc<RefCell<AppState>>) {
         cb.forget();
     }
 
-    // #r-weather timezone change
     if let Some(el) = by_id("r-weather") {
         let st_c = st.clone();
         let cb = Closure::<dyn FnMut(Event)>::new(move |e: Event| {
@@ -1311,7 +1304,6 @@ fn setup_embed_dialog(st: &Rc<RefCell<AppState>>) {
         }
     });
 
-    // iframe load
     {
         let st_c = st.clone();
         let frame_c = frame.clone();
@@ -1410,7 +1402,6 @@ fn setup_embed_dialog(st: &Rc<RefCell<AppState>>) {
         cb.forget();
     }
 
-    // open button
     {
         let st_c = st.clone();
         let dialog_c = dialog.clone();
@@ -1436,7 +1427,6 @@ fn setup_embed_dialog(st: &Rc<RefCell<AppState>>) {
         cb.forget();
     }
 
-    // dialog change & close
     {
         let upd = update.clone();
         let cb = Closure::<dyn FnMut(Event)>::new(move |_: Event| upd());
@@ -1454,7 +1444,6 @@ fn setup_embed_dialog(st: &Rc<RefCell<AppState>>) {
         cb.forget();
     }
 
-    // copy button
     {
         let code_c = code.clone();
         let status_c = status.clone();

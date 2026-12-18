@@ -1,4 +1,4 @@
-/* Masthead, Race Desk hero, signal band, sponsors and colophon. Mirrors f1-stories.gr. */
+/* Masthead, Race Desk hero, signal band, sponsors and colophon. */
 .shell {
   max-width: var(--shell-max);
   margin-inline: auto;
@@ -172,9 +172,9 @@
   outline-offset: 2px;
 }
 
-/* Desktop (≥992px): links inline. Below, the links are the native popover panel (Esc and light-dismiss for free). */
+/* Desktop (≥992px): inline links. Below 992px: native popover panel. */
 @media (min-width: 992px) {
-  /* The links are a popover below 992px; here the UA popover box (fit-content size, CanvasText colour) is undone. */
+  /* Reset UA popover box sizing on desktop. */
   .site-nav-links {
     display: flex;
     position: static;
@@ -478,10 +478,7 @@
   }
 }
 
-/* Sponsors and colophon: Telemetry's rules, renamed to this app's tokens. */
-/* Homepage partners: muted logos that take colour on interaction. Light mode continues the page paper, as on f1-stories.gr.
-   Dark mode continues the dark page: the marks are drawn for paper, so at rest they are inverted monochrome, and on
-   hover or focus a paper chip carries the true colours. */
+/* Sponsors: muted at rest, colour on hover/focus; inverted on dark surfaces. */
 .sponsor-strip {
   margin-top: 40px;
   padding: 36px 0 56px;

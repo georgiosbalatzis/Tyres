@@ -3,8 +3,6 @@ use std::sync::LazyLock;
 
 use chrono::{DateTime, NaiveDate};
 use regex::Regex;
-#[cfg(feature = "schema")]
-use schemars::JsonSchema;
 use serde::{Deserialize, Deserializer, Serialize, Serializer};
 use url::Url;
 
@@ -22,7 +20,6 @@ static RE_COMPOUND_ID: LazyLock<Regex> =
     LazyLock::new(|| Regex::new(r"^C\d{1,2}$|^[A-Z][A-Z0-9-]{0,11}$").unwrap());
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, PartialOrd, Ord, Serialize, Deserialize)]
-#[cfg_attr(feature = "schema", derive(JsonSchema))]
 pub enum DataStatus {
     #[serde(rename = "verified")]
     Verified,
@@ -46,7 +43,6 @@ impl DataStatus {
 }
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, PartialOrd, Ord, Serialize, Deserialize)]
-#[cfg_attr(feature = "schema", derive(JsonSchema))]
 pub enum ProvenanceMethod {
     #[serde(rename = "article-jsonld")]
     ArticleJsonLd,
@@ -61,7 +57,6 @@ pub enum ProvenanceMethod {
 }
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, PartialOrd, Ord, Serialize, Deserialize)]
-#[cfg_attr(feature = "schema", derive(JsonSchema))]
 #[serde(rename_all = "lowercase")]
 pub enum ProvenanceGroup {
     Event,
@@ -72,14 +67,12 @@ pub enum ProvenanceGroup {
 }
 
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
-#[cfg_attr(feature = "schema", derive(JsonSchema))]
 pub struct FrontRear {
     pub front: Option<f64>,
     pub rear: Option<f64>,
 }
 
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
-#[cfg_attr(feature = "schema", derive(JsonSchema))]
 #[serde(rename_all = "camelCase")]
 pub struct Provenance {
     pub method: ProvenanceMethod,
@@ -90,7 +83,6 @@ pub struct Provenance {
 }
 
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
-#[cfg_attr(feature = "schema", derive(JsonSchema))]
 #[serde(rename_all = "camelCase")]
 pub struct Compound {
     pub race_label: String,
@@ -119,7 +111,6 @@ mod double_option {
 }
 
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
-#[cfg_attr(feature = "schema", derive(JsonSchema))]
 #[serde(rename_all = "camelCase")]
 pub struct Characteristics {
     pub traction: Option<i32>,
@@ -134,7 +125,6 @@ pub struct Characteristics {
         skip_serializing_if = "Option::is_none",
         with = "double_option"
     )]
-    #[cfg_attr(feature = "schema", schemars(with = "Option<i32>"))]
     pub downforce: Option<Option<i32>>,
 }
 
@@ -166,7 +156,6 @@ impl Characteristics {
 }
 
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
-#[cfg_attr(feature = "schema", derive(JsonSchema))]
 #[serde(rename_all = "camelCase")]
 pub struct RaceInfo {
     pub name: String,
@@ -178,7 +167,6 @@ pub struct RaceInfo {
 }
 
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
-#[cfg_attr(feature = "schema", derive(JsonSchema))]
 pub struct LapRecord {
     pub time: String,
     pub driver: String,
@@ -186,7 +174,6 @@ pub struct LapRecord {
 }
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
-#[cfg_attr(feature = "schema", derive(JsonSchema))]
 #[serde(rename_all = "lowercase")]
 pub enum PitStopKind {
     Estimate,
@@ -195,14 +182,12 @@ pub enum PitStopKind {
 }
 
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
-#[cfg_attr(feature = "schema", derive(JsonSchema))]
 pub struct PitStopLoss {
     pub seconds: f64,
     pub kind: PitStopKind,
 }
 
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
-#[cfg_attr(feature = "schema", derive(JsonSchema))]
 #[serde(rename_all = "camelCase")]
 pub struct CircuitInfo {
     pub track_id: Option<String>,
@@ -215,7 +200,6 @@ pub struct CircuitInfo {
 }
 
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
-#[cfg_attr(feature = "schema", derive(JsonSchema))]
 #[serde(rename_all = "camelCase")]
 pub struct SetupInfo {
     pub minimum_starting_pressure_psi: Option<FrontRear>,
@@ -224,7 +208,6 @@ pub struct SetupInfo {
 }
 
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
-#[cfg_attr(feature = "schema", derive(JsonSchema))]
 #[serde(rename_all = "camelCase")]
 pub struct SourceInfo {
     pub publisher: String,
@@ -236,14 +219,12 @@ pub struct SourceInfo {
 }
 
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
-#[cfg_attr(feature = "schema", derive(JsonSchema))]
 pub struct ValidationInfo {
     pub status: DataStatus,
     pub notes: Vec<String>,
 }
 
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
-#[cfg_attr(feature = "schema", derive(JsonSchema))]
 #[serde(rename_all = "camelCase")]
 pub struct RaceRecord {
     pub schema_version: u32,
@@ -264,7 +245,6 @@ pub struct RaceRecord {
 }
 
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
-#[cfg_attr(feature = "schema", derive(JsonSchema))]
 pub struct TrackSector {
     pub index: i32,
     pub from: i32,
@@ -272,7 +252,6 @@ pub struct TrackSector {
 }
 
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
-#[cfg_attr(feature = "schema", derive(JsonSchema))]
 #[serde(rename_all = "camelCase")]
 pub struct TrackSource {
     pub name: String,
@@ -284,7 +263,6 @@ pub struct TrackSource {
 }
 
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
-#[cfg_attr(feature = "schema", derive(JsonSchema))]
 #[serde(rename_all = "camelCase")]
 pub struct TrackShape {
     pub schema_version: u32,
@@ -297,7 +275,6 @@ pub struct TrackShape {
 }
 
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
-#[cfg_attr(feature = "schema", derive(JsonSchema))]
 #[serde(rename_all = "camelCase")]
 pub struct ManifestRace {
     pub id: String,
@@ -314,14 +291,12 @@ pub struct ManifestRace {
 }
 
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
-#[cfg_attr(feature = "schema", derive(JsonSchema))]
 pub struct ManifestYear {
     pub year: i32,
     pub races: Vec<ManifestRace>,
 }
 
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
-#[cfg_attr(feature = "schema", derive(JsonSchema))]
 #[serde(rename_all = "camelCase")]
 pub struct Manifest {
     pub schema_version: u32,

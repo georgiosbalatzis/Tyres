@@ -214,8 +214,6 @@ async fn polite_pirelli_get(
     bail!("Failed after retries: {url_str}")
 }
 
-/* ------------------------------------------------------------------ data:update */
-
 const PIRELLI_INDEX_NOTE: &str =
     "URLs already classified by tyres-cli data-update; delete an entry to force a re-check.";
 
@@ -695,8 +693,6 @@ fn parse_pirelli_preview(
     })
 }
 
-/* ------------------------------------------------------------------ weekend:update */
-
 pub async fn update_weekends(root: &Path) -> Result<()> {
     let built = build_data(&BuildDataOptions {
         root: root.to_path_buf(),
@@ -959,8 +955,6 @@ fn parse_open_meteo(val: &Value, dates: &[String]) -> Option<Vec<WeatherDay>> {
     Some(days)
 }
 
-/* ------------------------------------------------------------------ track:import */
-
 fn extract_geojson_coords(val: &Value) -> Result<Vec<(f64, f64)>> {
     let coords = val
         .pointer("/features/0/geometry/coordinates")
@@ -1114,8 +1108,6 @@ pub async fn import_track(
     Ok(())
 }
 
-/* ------------------------------------------------------------------ review & verify */
-
 pub fn review_sheet(root: &Path) -> Result<()> {
     let generated = json_files(&root.join("data/generated"));
     let overrides = json_files(&root.join("data/overrides"));
@@ -1227,8 +1219,6 @@ pub fn verify_race(root: &Path, id: &str, by: &str) -> Result<()> {
     Ok(())
 }
 
-/* ------------------------------------------------------------------ check-sources & site-check */
-
 pub async fn check_sources(root: &Path) -> Result<()> {
     let mut urls: Vec<String> = Vec::new();
     for dir in ["data/generated", "data/overrides"] {
@@ -1295,8 +1285,6 @@ pub async fn check_site(root: &Path) -> Result<()> {
     println!("site:check: brand assets in sync with f1-stories.gr");
     Ok(())
 }
-
-/* ------------------------------------------------------------------ og image rendering */
 
 #[derive(Serialize)]
 #[serde(rename_all = "camelCase")]

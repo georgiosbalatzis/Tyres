@@ -127,7 +127,7 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git switch -C "$branch"
-          git add data/generated data/sources data/schemas data/weekends
+          git add data/generated data/sources data/weekends
           git commit -m "data: Pirelli preview update $(date -u +%Y-%m-%dT%H:%MZ)"
           git push --force "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" "$branch"
           body=$'Automated Pirelli discovery. Generated records only — `data/overrides/` is never touched by automation.\n\nFields that Pirelli publishes only in the preview graphic are left empty and shown as “Not provided”. See the review report in the run summary.'

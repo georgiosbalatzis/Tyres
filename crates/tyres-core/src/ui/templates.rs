@@ -111,8 +111,6 @@ fn psi_el(v: Option<f64>, prefix: &str) -> String {
     }
 }
 
-/* ------------------------------------------------------------------ identity & band */
-
 pub fn identity(r: &RaceRecord) -> String {
     let mut parts = Vec::new();
     if let Some(n) = r.circuit.name.as_deref().filter(|s| !s.is_empty()) {
@@ -151,8 +149,6 @@ pub fn band(r: &RaceRecord) -> String {
         escape_html(STRINGS_EL.status(r.validation.status))
     )
 }
-
-/* ------------------------------------------------------------------ specs */
 
 fn spec(label: &str, value: &str, unit: Option<&str>, note: Option<&str>, id: &str) -> String {
     let missing = value == STRINGS_EL.not_provided;
@@ -245,8 +241,6 @@ pub fn specs(r: &RaceRecord) -> String {
     )
 }
 
-/* ------------------------------------------------------------------ ratings */
-
 pub fn ratings(r: &RaceRecord) -> String {
     let keys = characteristics_for(r);
     let mut rows = String::new();
@@ -280,8 +274,6 @@ pub fn ratings(r: &RaceRecord) -> String {
         escape_html(STRINGS_EL.rating_scale),
     )
 }
-
-/* ------------------------------------------------------------------ setup */
 
 fn pair(label: &str, front: &str, rear: &str, note: Option<&str>) -> String {
     let note_html = match note {
@@ -349,8 +341,6 @@ pub fn setup(r: &RaceRecord) -> String {
     )
 }
 
-/* ------------------------------------------------------------------ compounds */
-
 pub fn compounds(r: &RaceRecord, selected: Option<&str>) -> String {
     let list = sorted_compounds(r);
     if list.is_empty() {
@@ -379,8 +369,6 @@ pub fn compounds(r: &RaceRecord, selected: Option<&str>) -> String {
     )
 }
 
-/* ------------------------------------------------------------------ title block */
-
 pub fn title_block(r: &RaceRecord) -> String {
     let status = r.validation.status;
     let published = fmt_published_time(EmbedLang::El, r.source.published_at.as_deref())
@@ -406,8 +394,6 @@ pub fn title_block(r: &RaceRecord) -> String {
         escape_html(page_status_explain(status)),
     )
 }
-
-/* ------------------------------------------------------------------ readout */
 
 fn heat_legend() -> String {
     format!(
@@ -507,8 +493,6 @@ pub fn readout(r: &RaceRecord, track: Option<&TrackShape>, s: &ViewState) -> Str
         }
     }
 }
-
-/* ------------------------------------------------------------------ data table */
 
 fn origin_text(r: &RaceRecord, group: ProvenanceGroup) -> &'static str {
     match r.provenance.get(&group).map(|p| p.method) {
@@ -709,8 +693,6 @@ pub fn data_table(r: &RaceRecord) -> String {
     )
 }
 
-/* ------------------------------------------------------------------ fallback visual */
-
 pub fn fallback_visual(r: &RaceRecord, track: Option<&TrackShape>, s: &ViewState) -> String {
     match s.mode {
         Mode::CircuitInfo | Mode::Weather => String::new(),
@@ -746,8 +728,6 @@ pub fn fallback_visual(r: &RaceRecord, track: Option<&TrackShape>, s: &ViewState
         }
     }
 }
-
-/* ------------------------------------------------------------------ archive & stepper */
 
 pub fn archive(manifest: &Manifest, base: &str, current_id: Option<&str>) -> String {
     let total = all_races(manifest).len();
@@ -816,8 +796,6 @@ pub fn stepper(manifest: &Manifest, base: &str, current_id: &str) -> String {
         link("next", next.as_ref(), PAGE_SCOPE_NEXT, next_icon),
     )
 }
-
-/* ------------------------------------------------------------------ embed dialog & credits */
 
 fn radio(name: &str, value: &str, label: &str, checked: bool, extra: &str) -> String {
     let chk = if checked { " checked" } else { "" };

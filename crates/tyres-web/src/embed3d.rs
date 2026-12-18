@@ -139,7 +139,6 @@ pub fn start(base: String, viewer_url: String) {
         viewer: None,
     }));
 
-    // Document click delegation for mode and car-view chips
     {
         let st_c = st.clone();
         let cb = Closure::<dyn FnMut(Event)>::new(move |e: Event| {

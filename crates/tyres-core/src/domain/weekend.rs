@@ -5,8 +5,6 @@ use std::sync::LazyLock;
 use chrono::{DateTime, NaiveDate};
 use chrono_tz::Tz;
 use regex::Regex;
-#[cfg(feature = "schema")]
-use schemars::JsonSchema;
 use serde::{Deserialize, Serialize};
 
 use super::schema::{is_valid_https_url, is_valid_iso_date, is_valid_iso_datetime};
@@ -15,7 +13,6 @@ static RE_RACE_ID: LazyLock<Regex> =
     LazyLock::new(|| Regex::new(r"^\d{4}-[a-z0-9-]{1,40}$").unwrap());
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, Serialize, Deserialize)]
-#[cfg_attr(feature = "schema", derive(JsonSchema))]
 pub enum SessionId {
     #[serde(rename = "fp1")]
     Fp1,
@@ -48,7 +45,6 @@ impl SessionId {
 }
 
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
-#[cfg_attr(feature = "schema", derive(JsonSchema))]
 #[serde(rename_all = "camelCase")]
 pub struct WeatherDay {
     pub date: String,
@@ -60,14 +56,12 @@ pub struct WeatherDay {
 }
 
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
-#[cfg_attr(feature = "schema", derive(JsonSchema))]
 pub struct WeekendSession {
     pub id: SessionId,
     pub start: String,
 }
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
-#[cfg_attr(feature = "schema", derive(JsonSchema))]
 pub enum WeatherKind {
     #[serde(rename = "forecast")]
     Forecast,
@@ -76,7 +70,6 @@ pub enum WeatherKind {
 }
 
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
-#[cfg_attr(feature = "schema", derive(JsonSchema))]
 #[serde(rename_all = "camelCase")]
 pub struct WeekendWeather {
     pub kind: WeatherKind,
@@ -88,7 +81,6 @@ pub struct WeekendWeather {
 }
 
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
-#[cfg_attr(feature = "schema", derive(JsonSchema))]
 #[serde(rename_all = "camelCase")]
 pub struct Weekend {
     pub race_id: String,
